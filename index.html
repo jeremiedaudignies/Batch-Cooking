@@ -135,11 +135,13 @@ dialog p{margin-bottom:18px}dialog .tete{justify-content:flex-end}
  nav button.on::before{top:12px;bottom:12px;right:auto;width:4px;height:auto;border-radius:0 4px 4px 0}
 }
 @media(max-width:389px){.outils{gap:6px}.outils .ico{width:42px}.outils .btn:last-child{padding:0 12px}}
-.aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{min-width:82px;text-align:center!important}
-.aju button{position:relative;width:42px;height:44px;display:grid;place-items:center;font-size:21px;font-weight:700}.aju button::before{content:'';position:absolute;inset:6px 5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dccbbb}.aju button:active::before{background:#b3341f22}.aju button:disabled{opacity:.35}
+.aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{width:78px;line-height:1.15;font-size:16px;text-align:center!important}
+.aju button{position:relative;width:40px;height:44px;display:grid;place-items:center;font-size:21px;font-weight:700}.aju button::before{content:'';position:absolute;inset:6px 4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dccbbb}.aju button:active::before{background:#b3341f22}.aju button:disabled{opacity:.35}
 .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fen.plein>.seg{margin-top:12px;width:max-content;max-width:100%}
 .fen.plein>h2{margin:20px 4px -4px}
+.prend{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:10px}.case:has(.prend){gap:4px}
+.off .prend .t,.off output{opacity:.45}.off output{text-decoration:line-through}
 </style></head><body><div id="app"><main id="vue"></main><nav class="fen" aria-label="Menu"></nav></div><dialog class="fen"></dialog>
 <script>
 // Recettes du carnet, ajoutées une seule fois sur chaque appareil
@@ -191,7 +193,7 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082],"ing":[3559966819],"com":[2593064117]}};
 </script>
 <script>
-const VERSION='1.6';
+const VERSION='1.7';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
@@ -268,28 +270,46 @@ const choisies=()=>tri(Object.keys(S.sel).filter(id=>S.rec[id]).map(id=>S.rec[id
 
 /* ---------- Caddie ---------- */
 function caddie(){return choisies().flatMap(r=>r.ing.filter(i=>S.sel[r.id].ing.includes(i.id)).map(i=>({r:r.id,nom:i.nom,cat:i.cat,rayon:i.rayon,q:[[echelle(i,r),i.unite]]})))}
-function fusion(l){const m=new Map;for(const x of l){const k=cle(x.nom);if(!m.has(k)){m.set(k,{...x,q:[...x.q]});continue}
-  const d=m.get(k);d.nom=nu(d.nom);for(const[q,u]of x.q){
-    if(q==null)continue;
-    const s=d.q.find(e=>e[0]!=null&&e[1]===u),f=!s&&FAM[u]&&d.q.find(e=>e[0]!=null&&FAM[e[1]]?.[0]===FAM[u][0]);
-    if(s)s[0]+=q;
-    else if(f){const t=f[0]*FAM[f[1]][1]+q*FAM[u][1],b=FAM[u][0];if(t>=1000){f[0]=t/1000;f[1]=b==='g'?'kg':'l'}else{f[0]=t;f[1]=b}}
-    else d.q.push([q,u])}}
-  return tri([...m.values()],x=>x.nom)}
 // Ce qui s'achète à la pièce est arrondi à l'unité supérieure
 const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton'];
 const total=q=>q.filter(e=>e[0]!=null).map(([n,u])=>qte(PIECE.includes(u)?Math.ceil(n-1e-6):n,u)).join(' + ');
 
-// Lignes à commander : une par ingrédient et par unité, avec l'ajustement manuel s'il existe
-const arrondi=(n,u)=>PIECE.includes(u)?Math.ceil(n-1e-6):+arr(n,u).toFixed(2);
-function articles(brut){return fusion(caddie()).flatMap(x=>{const p=x.q.filter(e=>e[0]!=null);
-  return(p.length?p:[[null,'']]).map(([n,u])=>{const base=n==null?null:arrondi(n,u),k=cle(x.nom)+'|'+(n==null?'-':FAM[u]?.[0]||u),a=S.aj[k];
-    return{nom:x.nom,cat:x.cat,rayon:x.rayon,k,u,base,q:!brut&&a&&a.base===base&&a.u===u?a.q:base}})})}
-// Un ajustement tombe dès que la quantité calculée change ou que l'ingrédient sort du Caddie
-function purger(){const l=new Map(articles(true).map(x=>[x.k,x]));for(const k in S.aj){const x=l.get(k);if(!x||x.base!==S.aj[k].base||x.u!==S.aj[k].u)delete S.aj[k]}}
-const cran=(q,u)=>u==='g'||u==='ml'?q<100?10:q<500?50:100:u==='kg'?.1:u==='cl'?5:u==='l'?.25:1;
-function ajuster(x,s){if(x.q==null)return s>0?1:0;if(x.base==null&&x.q===0&&s>0)return null;
-  const c=cran(s<0?x.q-1e-6:x.q,x.u);return Math.max(0,+((s>0?Math.floor(x.q/c+1e-6)+1:Math.ceil(x.q/c-1e-6)-1)*c).toFixed(2))}
+// Même produit au magasin : ces noms sont réunis sur une seule ligne
+const PRODUIT=(o=>{const m={};for(const k in o)for(const n of o[k])m[cle(n)]=k;return m})({'Oignons':['Oignon','Gros oignon','Oignons jaunes'],'Bœuf haché':['Bœuf haché','Viande de bœuf hachée'],'Sel':['Sel','Sel marin'],'Parmesan':['Parmesan','Parmesan râpé'],'Poireaux':['Poireau','Blancs de poireaux'],'Cumin':['Cumin','Cumin moulu'],'Citron':['Citron','Citron bio'],'Citron vert':['Citron vert','Citron vert bio'],'Crème liquide':['Crème liquide','Crème entière'],'Courgettes':['Courgette','Courgettes de 230 g'],'Pommes de terre':['Pomme de terre','Pommes de terre farineuses'],'Blancs de poulet':['Blanc de poulet','Petits blancs de poulet'],'Persil':['Persil','Persil frais'],'Miel':['Miel','Miel de sapin'],'Moutarde':['Moutarde','Moutarde de Dijon','Moutarde douce'],'Chocolat noir':['Chocolat noir','Chocolat noir 70 %','Chocolat dessert'],'Poivrons':['Poivrons','Poivrons rouges','Poivrons rouges et verts'],'Huile neutre':['Huile','Huile neutre','Huile de tournesol','Huile de pépin de raisin ou d’arachide','Huile d’arachide ou de colza']});
+// Poids moyen en grammes d'une pièce, pour additionner « 3 carottes » et « 175 g »
+const POIDS=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Carottes':{'':120},'Oignons':{'':130},'Céleri branche':{branche:45},'Échalote':{'':30},'Poireaux':{'':180},'Courgettes':{'':230},'Pommes de terre':{'':150},'Blancs de poulet':{'':130},'Chocolat noir':{plaque:200},'Poivrons':{'':170},'Persil':{'bouquet':40,'c. à s.':4}});
+const CUIL={'c. à c.':5,'c. à s.':15,'cuillère':10,'pincée':.5};
+// Produits qui se commandent au litre : pas d'achat
+const LITRE=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Lait':1,'Huile d’olive':.5,'Huile neutre':.5,'Huile de friture':1,'Jus d’ananas':1,'Jus d’orange':1,'Bière brune douce':1,'Coca-Cola, Sprite ou limonade':1,'Grenadine':.5});
+// Convertit une quantité vers l'unité de commande, null si c'est impossible
+function convertir(n,u,k,vers){if(u===vers)return n;
+  const un=x=>FAM[x]?FAM[x][1]:POIDS[k]?.[x]??CUIL[x],a=un(u),b=un(vers);return a&&b?n*a/b:null}
+function unite(k,l){const a=x=>l.some(e=>e[1]===x);if(LITRE[k])return'l';if(!l.length)return'';
+  if(a('bouquet'))return'bouquet';if(l.some(e=>FAM[e[1]]?.[0]==='g'))return'g';if(l.some(e=>FAM[e[1]]))return'cl';
+  if(new Set(l.map(e=>e[1])).size>1&&l.every(e=>POIDS[k]?.[e[1]]))return'g';return a('c. à s.')?'c. à s.':l[0][1]}
+const haut=(n,c)=>+(Math.ceil(n/c-1e-6)*c).toFixed(2);
+const arrondi=(n,u,k)=>u==='l'?haut(n,LITRE[k]||.25):u==='g'?haut(n,n<1000?5:50):u==='c. à c.'||u==='c. à s.'?haut(n,.5):haut(n,1);
+// Lignes à commander : une par produit, avec le choix manuel s'il existe
+function articles(){const m=new Map;
+  for(const x of caddie()){const nom=PRODUIT[cle(x.nom)]||x.nom,k=cle(nom),[n,u]=x.q[0];
+    if(!m.has(k))m.set(k,{k,nom,noms:new Set,cat:x.cat,rayon:x.rayon,l:[]});const d=m.get(k);d.noms.add(x.nom);if(n!=null)d.l.push([n,u])}
+  const out=[];
+  for(const d of m.values()){const u=unite(d.k,d.l),nom=d.noms.size>1&&!PRODUIT[d.k]?nu(d.nom):d.nom,reste=new Map;let t=d.l.length?0:null;
+    for(const[n,v]of d.l){const c=convertir(n,v,d.k,u);if(c==null)reste.set(v,(reste.get(v)||0)+n);else t+=c}
+    const a=(k,u,n)=>{const base=n==null?null:arrondi(n,u,d.k),j=S.aj[k]||{},q=j.q==null?null:convertir(j.q,j.u,d.k,u);
+      out.push({k,p:d.k,nom,cat:d.cat,rayon:d.rayon,u,base,q:q??base,off:!!j.off})};
+    a(d.k,u,t);for(const[v,n]of reste)a(d.k+'|'+v,v,n)}
+  return tri(out,x=>x.nom)}
+const affiche=x=>x.q==null?'':x.u==='g'&&x.q>=1000?qte(x.q/1000,'kg'):qte(x.q,x.u);
+// Un choix manuel reste tant que le produit est dans le Caddie
+function purger(){const l=new Set(articles().map(x=>x.k));for(const k in S.aj)if(!l.has(k))delete S.aj[k]}
+const cran=(q,x)=>x.u==='g'?q<100?10:q<500?50:q<1000?100:500:x.u==='l'?LITRE[x.p]||.25:x.u==='cl'?5:1;
+function ajuster(x,s){const q=x.q??0,c=cran(s<0?q-1e-6:q,x);return Math.max(0,+((s>0?Math.floor(q/c+1e-6)+1:Math.ceil(q/c-1e-6)-1)*c).toFixed(2))}
+// Ajustements des versions 1.2 à 1.6
+if(Object.values(S.aj).some(a=>'base'in a)){const v=S.aj;S.aj={};
+  for(const o in v){const[c]=o.split('|'),k=cle(PRODUIT[c]||c),{q,u}=v[o];
+    if(q)S.aj[k]={q,u};else if(!S.aj[k])S.aj[k]={off:true}}
+  for(const x of articles()){const a=S.aj[x.k];if(a?.q&&convertir(a.q,a.u,x.p,x.u)==null)delete S.aj[x.k]}}
 
 /* ---------- Session ---------- */
 // Fusionne les étapes par phase sans jamais inverser l'ordre interne d'une recette
@@ -338,13 +358,13 @@ function vEditeur(){const b=S.br;
 const pas=(a,v,id='')=>`<div class="nbp"><button class="btn ico" data-a="${a}" data-id="${id}" data-v="-1" aria-label="Moins" ${v<2?'disabled':''}>−</button><output>${v}</output><button class="btn ico" data-a="${a}" data-id="${id}" data-v="1" aria-label="Plus">+</button></div>`;
 
 // Texte à coller, rangé par rayon Match
-const liste=()=>grouper(articles().filter(x=>x.q!==0),x=>x.rayon,RAYONS).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(x.q==null?'':' : '+qte(x.q,x.u))).join('\n')).join('\n\n');
+const liste=()=>grouper(articles().filter(x=>!x.off),x=>x.rayon,RAYONS).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(x.q==null?'':' : '+affiche(x))).join('\n')).join('\n\n');
 // Nombre de personnes commun aux recettes du Caddie, ou plage si elles diffèrent
 const bornes=()=>{const n=choisies().filter(r=>S.sel[r.id].ing.length).map(pour);return[Math.min(...n),Math.max(...n)]};
 const plage=()=>{const[a,b]=bornes();return a===b?a:a+' à '+b};
 function vCaddie(){const l=caddie(),t=S.tri.caddie;
   const g=t==='recette'?grouper(l,x=>x.r).map(([k,v])=>[S.rec[k].nom,tri(v,x=>x.nom),S.sel[k].c]):t==='cat'?grouper(articles(),x=>x.cat,NCATS):grouper(articles(),x=>x.rayon,RAYONS);
-  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>`<div class="case"><span class="t">${esc(x.nom)}</span>${t==='recette'?`<span class="q">${total(x.q)}</span>`:`<span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.q===0?'disabled':''}>−</button><output class="q">${x.q==null?'':x.q===0?'0':qte(x.q,x.u)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span>`}</div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
+  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>t==='recette'?`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`:`<div class="case ${x.off?'off':''}"><button class="prend" role="checkbox" aria-checked="${!x.off}" data-a="prend" data-k="${esc(x.k)}"><span class="coche"></span><span class="t">${esc(x.nom)}</span></button><span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.off||!x.q?'disabled':''}>−</button><output class="q">${affiche(x)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span></div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
 const rien=()=>`<div class="vide">Aucun ingrédient sélectionné<button class="btn" data-a="tab" data-v="recettes">Choisir des recettes</button></div>`;
 
 function vPrep(){const s=S.ses;
@@ -368,9 +388,9 @@ function rendre(){
   $('#vue').innerHTML=VUES[U.tab][1]();
   $('nav').innerHTML=Object.entries(VUES).map(([v,[t]])=>`<button class="${v===U.tab?'on':''}" data-a="tab" data-v="${v}" ${v===U.tab?'aria-current="page"':''}>${t}</button>`).join('');
   for(const p of $$('.pan'))if(pos[p.dataset.p])p.scrollTop=pos[p.dataset.p];
-  $$('textarea').forEach(haut);if(k)$(k)?.focus({preventScroll:true})}
+  $$('textarea').forEach(hauteur);if(k)$(k)?.focus({preventScroll:true})}
 
-const haut=t=>{if(!CSS.supports('field-sizing','content')){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}};
+const hauteur=t=>{if(!CSS.supports('field-sizing','content')){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}};
 
 /* ---------- Dialogue ---------- */
 function dire(t,oui){return new Promise(ok=>{const d=$('dialog');d.innerHTML=`<p>${esc(t)}</p><form method="dialog" class="tete">${oui?'<button class="btn" value="">Annuler</button>':''}<button class="btn fort" value="1">${oui||'OK'}</button></form>`;d.returnValue='';d.onclose=()=>ok(d.returnValue==='1');d.showModal()})}
@@ -406,7 +426,9 @@ const A={
   async suppr(){if(await dire(`Supprimer « ${S.rec[S.br.id].nom} » ?`,'Supprimer')){delete S.rec[S.br.id];delete S.sel[S.br.id];delete S.nb[S.br.id];S.br=null;U.fiche=null}},
   brp(d){S.br.pers=Math.max(1,S.br.pers+ +d.v)},
   nb({id,v}){regler(S.rec[id],pour(S.rec[id])+ +v)},
-  aj({k,v}){const x=articles().find(x=>x.k===k),q=ajuster(x,+v);q===x.base?delete S.aj[k]:S.aj[k]={q,u:x.u,base:x.base}},
+  aj({k,v}){const x=articles().find(x=>x.k===k);if(x.off)return void delete S.aj[k].off;
+    const q=ajuster(x,+v);if(q)S.aj[k]={q,u:x.u};else S.aj[k]={...S.aj[k],off:true}},
+  prend({k}){const a=S.aj[k]||{};a.off?delete a.off:a.off=true;a.off||a.q!=null?S.aj[k]=a:delete S.aj[k]},
   nbg({v}){const[a,b]=bornes(),n=a!==b?(+v>0?b:a):a+ +v;for(const r of choisies())regler(r,n)},
   pers(d){S.pers=Math.max(1,S.pers+ +d.v)},
   plusI(){const l=S.br.ing;l.push(vierge(l.at(-1)));setTimeout(()=>$$('.ei .n').at(-1).focus())},
@@ -421,7 +443,7 @@ const A={
   stat({id}){U.stat=id},retourS(){U.stat=null}
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;await A[b.dataset.a](b.dataset);purger();sauver();rendre()});
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.tagName==='TEXTAREA')haut(t);
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.tagName==='TEXTAREA')hauteur(t);
   if(d.c){S.rec[d.id][d.c]=t.value;sauver()}
   if(d.e){const k=d.e.split('.');if(k.length===1)S.br[k[0]]=t.value;else S.br[k[0]][k[1]][k[2]]=k[2]==='qte'?lire(t.value):t.value;sauver()}});
 document.addEventListener('change',e=>{const k=(e.target.dataset.e||'').split('.'),i=k[0]==='ing'&&S.br.ing[k[1]];if(!i)return;
