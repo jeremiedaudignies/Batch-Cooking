@@ -33,7 +33,7 @@ nav button{font-weight:700;font-size:clamp(11.5px,3.35vw,16px);height:54px;color
 nav button.on{color:var(--brique)}
 nav button.on::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:0 0 3px 3px;background:var(--brique)}
 
-.fen.plein>div:not(.vide):not(.tete):not(.cols):not(.filtres){background:var(--carte);border-radius:18px;box-shadow:var(--ombre);padding:4px 16px;margin-top:12px}
+.fen.plein>div:not(.vide):not(.tete):not(.cols):not(.seg){background:var(--carte);border-radius:18px;box-shadow:var(--ombre);padding:4px 16px;margin-top:12px}
 .fen.plein>.tete,.fen.plein>h1{min-height:44px}
 .ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border-top:1px solid var(--trait)}
 .ligne:first-child{border-top:0}
@@ -137,10 +137,9 @@ dialog p{margin-bottom:18px}dialog .tete{justify-content:flex-end}
 @media(max-width:389px){.outils{gap:6px}.outils .ico{width:42px}.outils .btn:last-child{padding:0 12px}}
 .aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{min-width:82px;text-align:center!important}
 .aju button{position:relative;width:42px;height:44px;display:grid;place-items:center;font-size:21px;font-weight:700}.aju button::before{content:'';position:absolute;inset:6px 5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dccbbb}.aju button:active::before{background:#b3341f22}.aju button:disabled{opacity:.35}
-.filtres,.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.filtres{margin-top:12px;gap:6px;grid-template-columns:1.38fr 1.12fr 1fr}.filtres+.vide{margin:16px 4px}
-.filtres select{border-radius:23px;background-color:var(--carte);font-size:16px;font-weight:700;padding:0 20px 0 11px;background-position:right 9px center}
-.filtres select.on{color:var(--brique);border-color:var(--brique)}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fen.plein>.seg{margin-top:12px;width:max-content;max-width:100%}
+.fen.plein>h2{margin:20px 4px -4px}
 </style></head><body><div id="app"><main id="vue"></main><nav class="fen" aria-label="Menu"></nav></div><dialog class="fen"></dialog>
 <script>
 // Recettes du carnet, ajoutées une seule fois sur chaque appareil
@@ -192,14 +191,14 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082],"ing":[3559966819],"com":[2593064117]}};
 </script>
 <script>
-const VERSION='1.5';
+const VERSION='1.6';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
 // Catégorie -> rayon Match proposé par défaut
 const CATS={'Fruits et légumes':0,'Boucherie':1,'Poissonnerie':1,'Charcuterie':2,'Lait, fromage et œufs':4,'Féculents':7,'Épicerie':7,'Surgelés':6,'Boulangerie':3,'Boissons':9};
 const NCATS=Object.keys(CATS);
-// Filtres de la liste : champ -> [intitulé, valeurs]
+// Classements de la liste : champ -> [intitulé, valeurs]
 const FILTRES={nat:['Nationalité',['Français','Italien','Asiatique','U.S.A','Autre']],via:['Viande',['Bœuf','Veau','Agneau','Porc','Poulet','Canard','Poisson','Sans viande']],rep:['Repas',['Entrée','Plat','Dessert','Autre']]};
 const PHASES1=['Rassembler les ingrédients','Préparer les légumes','Préparer les viandes et poissons','Préparer les sauces','Cuire les féculents','Cuire les légumes','Cuire les viandes et poissons','Assembler','Cuire au four','Conditionner'];
 const PHASES=['Rassembler les ingrédients','Pétrir et mélanger','Laisser reposer','Préparer les légumes','Préparer les fruits','Préparer les viandes et poissons','Préparer les sauces','Cuire les féculents','Cuire les légumes','Cuire les viandes et poissons','Assembler','Cuire au four','Cuire au gaufrier','Conditionner'];
@@ -209,7 +208,7 @@ const COUL=[['#1f5c3b','#3f8f63','#dcefdf'],['#8a2456','#c2548a','#fbdde9'],['#6
 
 /* ---------- Données ---------- */
 let S={pers:4,nb:{},aj:{},rec:{},vus:[],sel:{},ses:null,hist:[],tri:{caddie:'rayon',prep:'chrono'},br:null};
-const U={f:{},tab:'recettes',fiche:null,stat:null};
+const U={tab:'recettes',fiche:null,stat:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}
 for(const r of RECETTES)if(!S.vus.includes(r.id)){S.vus.push(r.id);S.rec[r.id]=structuredClone(r)}
 for(const r of RECETTES)for(const k in FILTRES)if(S.rec[r.id])S.rec[r.id][k]??=r[k];
@@ -318,10 +317,10 @@ const opt=(l,v)=>l.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).j
 
 function vRecettes(){
   if(S.br)return vEditeur();
-  const l=recettes().filter(r=>Object.keys(FILTRES).every(k=>!U.f[k]||r[k]===U.f[k])),large=innerWidth>=700,id=S.rec[U.fiche]?U.fiche:large?l[0]?.id:null;
+  const c=FILTRES[S.tri.rec],g=c?grouper(recettes(),r=>r[S.tri.rec]||'À classer',[...c[1],'À classer']):[['',recettes()]],l=g.flatMap(([,v])=>v),large=innerWidth>=700,id=S.rec[U.fiche]?U.fiche:large?l[0]?.id:null;
   return`<div class="duo" data-ouvert="${id&&U.fiche?1:0}"><div class="pan" data-p="liste"><div class="fen plein">
     <div class="tete"><h1>Recettes</h1><button class="btn ico" data-a="nouv" aria-label="Nouvelle recette">+</button></div>
-    <div class="filtres">${Object.entries(FILTRES).map(([k,[t,v]])=>`<select data-f="${k}" class="${U.f[k]?'on':''}" aria-label="${t}"><option value="">${U.f[k]?'Tout':t}</option>${opt(v,U.f[k])}</select>`).join('')}</div>${l.length?`<div>${l.map(r=>`<div class="ligne ${large&&r.id===id?'on':''}">${orb(r)}<button class="nom" data-a="fiche" data-id="${r.id}"><b>${esc(r.nom)}</b>${r.date?`<small>${jour(r.date)}</small>`:''}</button></div>`).join('')}</div>`:'<p class="vide">Aucune recette</p>'}
+    ${seg('rec',Object.entries(FILTRES).map(([k,[t]])=>[k,t]))}${g.map(([k,v])=>`${k?`<h2>${esc(k)}</h2>`:''}<div>${v.map(r=>`<div class="ligne ${large&&r.id===id?'on':''}">${orb(r)}<button class="nom" data-a="fiche" data-id="${r.id}"><b>${esc(r.nom)}</b>${r.date?`<small>${jour(r.date)}</small>`:''}</button></div>`).join('')}</div>`).join('')}
   </div></div><div class="pan" data-p="fiche${id||''}">${id?vFiche(S.rec[id]):'<div class="fen plein"></div>'}</div></div>`}
 
 function vFiche(r){const s=S.sel[r.id];
@@ -396,7 +395,7 @@ const A={
   sel({id}){S.sel[id]?delete S.sel[id]:choisir(id)},
   fiche({id}){U.fiche=id},retour(){U.fiche=null},
   ing({id,i}){if(!S.sel[id])return choisir(id,[i]);const l=S.sel[id].ing,n=l.indexOf(i);n<0?l.push(i):l.splice(n,1)},
-  tri(d){S.tri[d.n]=d.v},
+  tri(d){S.tri[d.n]=d.n==='rec'&&S.tri.rec===d.v?'':d.v},
   nouv(){brouillon({id:uid(),nom:'',pers:S.pers,ing:[vierge()],et:[{ph:PHASES[3],txt:''}],com:'',date:''});setTimeout(()=>$('[data-e=nom]')?.focus())},
   modif({id}){brouillon(S.rec[id])},
   async annuler(){if(JSON.stringify(S.br)===S.br0||await dire('Abandonner les modifications ?','Abandonner'))S.br=null},
@@ -425,8 +424,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.tagName==='TEXTAREA')haut(t);
   if(d.c){S.rec[d.id][d.c]=t.value;sauver()}
   if(d.e){const k=d.e.split('.');if(k.length===1)S.br[k[0]]=t.value;else S.br[k[0]][k[1]][k[2]]=k[2]==='qte'?lire(t.value):t.value;sauver()}});
-document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f){U.f[f]=e.target.value;U.fiche=null;rendre();$('.pan').scrollTop=0;return}
-  const k=(e.target.dataset.e||'').split('.'),i=k[0]==='ing'&&S.br.ing[k[1]];if(!i)return;
+document.addEventListener('change',e=>{const k=(e.target.dataset.e||'').split('.'),i=k[0]==='ing'&&S.br.ing[k[1]];if(!i)return;
   const r=$(`[data-e="ing.${k[1]}.rayon"]`);
   if(k[2]==='cat')r.value=i.rayon=RAYONS[CATS[i.cat]];
   if(k[2]==='nom'){const c=cle(i.nom),v=c&&Object.values(S.rec).filter(x=>x.id!==S.br.id).flatMap(x=>x.ing).find(x=>cle(x.nom)===c);
