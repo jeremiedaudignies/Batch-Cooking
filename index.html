@@ -187,6 +187,7 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082],"ing":[3559966819],"com":[2593064117]}};
 </script>
 <script>
+const VERSION='1.2';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
@@ -352,7 +353,7 @@ function vStats(){const l=stats(),x=l.find(e=>e.id===U.stat)||(innerWidth>=700?l
   return`<div class="duo" data-ouvert="${U.stat&&x?1:0}"><div class="pan" data-p="stats"><div class="fen plein"><h1>Durée moyenne</h1><div style="margin-top:8px">${l.map(e=>`<button class="bar ${innerWidth>=700&&e===x?'on':''}" data-a="stat" data-id="${e.id}"><b>${esc(e.nom)}</b><span>${duree(e.moy)}</span><span class="j"><i style="width:${100*e.moy/max}%"></i></span></button>`).join('')}</div></div></div>
   <div class="pan" data-p="stat${x?.id}">${x?`<div class="fen tete"><button class="btn ico retour" data-a="retourS" aria-label="Retour"><i class="tri g"></i></button><h1>${esc(x.nom)}</h1></div><div class="fen chif"><div>Durée moyenne<b>${duree(x.moy)}</b></div><div>Réalisations<b>${x.l.length}</b></div></div><div class="fen plein">${[...x.l].reverse().map(e=>`<div class="bar"><span>${jour(e.date)}</span><span>${duree(e.ms)}</span><span class="j"><i style="width:${100*e.ms/m2}%"></i></span></div>`).join('')}</div>`:''}</div></div>`}
 
-const vParam=()=>`<div class="pan" data-p="param"><div class="fen plein"><h1>Paramètres</h1><div class="ligne" style="margin-top:8px"><span class="nom">Nombre de personnes des nouvelles recettes</span>${pas('pers',S.pers)}</div></div></div>`;
+const vParam=()=>`<div class="pan" data-p="param"><div class="fen plein"><h1>Paramètres</h1><div class="ligne" style="margin-top:8px"><span class="nom">Nombre de personnes des nouvelles recettes</span>${pas('pers',S.pers)}</div><div class="ligne"><span class="nom">Version ${VERSION}</span><button class="btn" data-a="maj">Forcer la mise à jour</button></div></div></div>`;
 
 const VUES={recettes:['Recettes',vRecettes],caddie:['Caddie',vCaddie],prep:['Préparation',vPrep],stats:['Statistiques',vStats],param:['Paramètres',vParam]};
 function rendre(){
@@ -373,6 +374,13 @@ const brouillon=r=>{S.br=structuredClone(r);S.br0=JSON.stringify(S.br)};
 const regler=(r,n)=>{n=Math.max(1,n);n===r.pers?delete S.nb[r.id]:S.nb[r.id]=n};
 const A={
   tab(d){U.tab=d.v},
+  // Relit la page sans passer par le cache, puis recharge si la version a changé
+  async maj(){let v;try{const lire=async u=>{const p=await fetch(u,{cache:'reload'});if(!p.ok)throw 0;return p.text()};
+      v=(await lire(location.pathname+'?v='+Date.now())).match(/const VERSION='([^']+)'/)?.[1];if(!v)throw 0;
+      if(v!==VERSION)await lire(location.pathname)}
+    catch(e){return dire('Mise à jour impossible. Vérifie la connexion Internet.')}
+    if(v===VERSION)return dire(`Version ${v} : déjà à jour.`);
+    sauver();location.replace(location.pathname+'?v='+v+'-'+Date.now())},
   async copier(){const t=liste();let ok=true;
     try{await navigator.clipboard.writeText(t)}catch(e){const z=document.createElement('textarea');z.value=t;document.body.append(z);z.select();ok=document.execCommand('copy');z.remove()}
     if(!ok)return dire('Copie refusée par le navigateur.');
