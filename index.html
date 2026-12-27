@@ -135,6 +135,8 @@ dialog p{margin-bottom:18px}dialog .tete{justify-content:flex-end}
  nav button.on::before{top:12px;bottom:12px;right:auto;width:4px;height:auto;border-radius:0 4px 4px 0}
 }
 @media(max-width:389px){.outils{gap:6px}.outils .ico{width:42px}.outils .btn:last-child{padding:0 12px}}
+.aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{min-width:82px;text-align:center!important}
+.aju button{position:relative;width:42px;height:44px;display:grid;place-items:center;font-size:21px;font-weight:700}.aju button::before{content:'';position:absolute;inset:6px 5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dccbbb}.aju button:active::before{background:#b3341f22}.aju button:disabled{opacity:.35}
 </style></head><body><div id="app"><main id="vue"></main><nav class="fen" aria-label="Menu"></nav></div><dialog class="fen"></dialog>
 <script>
 // Recettes du carnet, ajoutées une seule fois sur chaque appareil
@@ -198,7 +200,7 @@ const UNITES=['','g','kg','ml','cl','l','c. à c.','c. à s.','pincée','gousse'
 const COUL=[['#1f5c3b','#3f8f63','#dcefdf'],['#8a2456','#c2548a','#fbdde9'],['#6e4b00','#b98207','#fdeab8'],['#8c2c1b','#cf5a43','#fcd9cf'],['#0d5560','#2c8a98','#d3ecf0'],['#54309b','#8562c9','#e6dcf8'],['#87420a','#d17a2c','#fde0c4'],['#43474f','#737a87','#e4e5ea']];
 
 /* ---------- Données ---------- */
-let S={pers:4,nb:{},rec:{},vus:[],sel:{},ses:null,hist:[],tri:{caddie:'rayon',prep:'chrono'},br:null};
+let S={pers:4,nb:{},aj:{},rec:{},vus:[],sel:{},ses:null,hist:[],tri:{caddie:'rayon',prep:'chrono'},br:null};
 const U={tab:'recettes',fiche:null,stat:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}
 for(const r of RECETTES)if(!S.vus.includes(r.id)){S.vus.push(r.id);S.rec[r.id]=structuredClone(r)}
@@ -270,6 +272,17 @@ function fusion(l){const m=new Map;for(const x of l){const k=cle(x.nom);if(!m.ha
 const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton'];
 const total=q=>q.filter(e=>e[0]!=null).map(([n,u])=>qte(PIECE.includes(u)?Math.ceil(n-1e-6):n,u)).join(' + ');
 
+// Lignes à commander : une par ingrédient et par unité, avec l'ajustement manuel s'il existe
+const arrondi=(n,u)=>PIECE.includes(u)?Math.ceil(n-1e-6):+arr(n,u).toFixed(2);
+function articles(brut){return fusion(caddie()).flatMap(x=>{const p=x.q.filter(e=>e[0]!=null);
+  return(p.length?p:[[null,'']]).map(([n,u])=>{const base=n==null?null:arrondi(n,u),k=cle(x.nom)+'|'+(n==null?'-':FAM[u]?.[0]||u),a=S.aj[k];
+    return{nom:x.nom,cat:x.cat,rayon:x.rayon,k,u,base,q:!brut&&a&&a.base===base&&a.u===u?a.q:base}})})}
+// Un ajustement tombe dès que la quantité calculée change ou que l'ingrédient sort du Caddie
+function purger(){const l=new Map(articles(true).map(x=>[x.k,x]));for(const k in S.aj){const x=l.get(k);if(!x||x.base!==S.aj[k].base||x.u!==S.aj[k].u)delete S.aj[k]}}
+const cran=(q,u)=>u==='g'||u==='ml'?q<100?10:q<500?50:100:u==='kg'?.1:u==='cl'?5:u==='l'?.25:1;
+function ajuster(x,s){if(x.q==null)return s>0?1:0;if(x.base==null&&x.q===0&&s>0)return null;
+  const c=cran(s<0?x.q-1e-6:x.q,x.u);return Math.max(0,+((s>0?Math.floor(x.q/c+1e-6)+1:Math.ceil(x.q/c-1e-6)-1)*c).toFixed(2))}
+
 /* ---------- Session ---------- */
 // Fusionne les étapes par phase sans jamais inverser l'ordre interne d'une recette
 function ordonner(files){const pos=files.map(()=>0),out=[];let g=0;
@@ -317,13 +330,13 @@ function vEditeur(){const b=S.br;
 const pas=(a,v,id='')=>`<div class="nbp"><button class="btn ico" data-a="${a}" data-id="${id}" data-v="-1" aria-label="Moins" ${v<2?'disabled':''}>−</button><output>${v}</output><button class="btn ico" data-a="${a}" data-id="${id}" data-v="1" aria-label="Plus">+</button></div>`;
 
 // Texte à coller, rangé par rayon Match
-const liste=()=>grouper(fusion(caddie()),x=>x.rayon,RAYONS).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(total(x.q)?' : '+total(x.q):'')).join('\n')).join('\n\n');
+const liste=()=>grouper(articles().filter(x=>x.q!==0),x=>x.rayon,RAYONS).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(x.q==null?'':' : '+qte(x.q,x.u))).join('\n')).join('\n\n');
 // Nombre de personnes commun aux recettes du Caddie, ou plage si elles diffèrent
 const bornes=()=>{const n=choisies().filter(r=>S.sel[r.id].ing.length).map(pour);return[Math.min(...n),Math.max(...n)]};
 const plage=()=>{const[a,b]=bornes();return a===b?a:a+' à '+b};
 function vCaddie(){const l=caddie(),t=S.tri.caddie;
-  const g=t==='recette'?grouper(l,x=>x.r).map(([k,v])=>[S.rec[k].nom,tri(v,x=>x.nom),S.sel[k].c]):t==='cat'?grouper(fusion(l),x=>x.cat,NCATS):grouper(fusion(l),x=>x.rayon,RAYONS);
-  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
+  const g=t==='recette'?grouper(l,x=>x.r).map(([k,v])=>[S.rec[k].nom,tri(v,x=>x.nom),S.sel[k].c]):t==='cat'?grouper(articles(),x=>x.cat,NCATS):grouper(articles(),x=>x.rayon,RAYONS);
+  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>`<div class="case"><span class="t">${esc(x.nom)}</span>${t==='recette'?`<span class="q">${total(x.q)}</span>`:`<span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.q===0?'disabled':''}>−</button><output class="q">${x.q==null?'':x.q===0?'0':qte(x.q,x.u)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span>`}</div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
 const rien=()=>`<div class="vide">Aucun ingrédient sélectionné<button class="btn" data-a="tab" data-v="recettes">Choisir des recettes</button></div>`;
 
 function vPrep(){const s=S.ses;
@@ -343,7 +356,7 @@ const vParam=()=>`<div class="pan" data-p="param"><div class="fen plein"><h1>Par
 
 const VUES={recettes:['Recettes',vRecettes],caddie:['Caddie',vCaddie],prep:['Préparation',vPrep],stats:['Statistiques',vStats],param:['Paramètres',vParam]};
 function rendre(){
-  const pos=Object.fromEntries($$('.pan').map(p=>[p.dataset.p,p.scrollTop])),f=document.activeElement,k=f?.dataset?.a&&`[data-a="${f.dataset.a}"]`+['id','i','n','v'].map(x=>f.dataset[x]!=null?`[data-${x}="${f.dataset[x]}"]`:'').join('');
+  const pos=Object.fromEntries($$('.pan').map(p=>[p.dataset.p,p.scrollTop])),f=document.activeElement,k=f?.dataset?.a&&`[data-a="${f.dataset.a}"]`+['id','i','n','k','v'].map(x=>f.dataset[x]!=null?`[data-${x}="${f.dataset[x]}"]`:'').join('');
   $('#vue').innerHTML=VUES[U.tab][1]();
   $('nav').innerHTML=Object.entries(VUES).map(([v,[t]])=>`<button class="${v===U.tab?'on':''}" data-a="tab" data-v="${v}" ${v===U.tab?'aria-current="page"':''}>${t}</button>`).join('');
   for(const p of $$('.pan'))if(pos[p.dataset.p])p.scrollTop=pos[p.dataset.p];
@@ -378,6 +391,7 @@ const A={
   async suppr(){if(await dire(`Supprimer « ${S.rec[S.br.id].nom} » ?`,'Supprimer')){delete S.rec[S.br.id];delete S.sel[S.br.id];delete S.nb[S.br.id];S.br=null;U.fiche=null}},
   brp(d){S.br.pers=Math.max(1,S.br.pers+ +d.v)},
   nb({id,v}){regler(S.rec[id],pour(S.rec[id])+ +v)},
+  aj({k,v}){const x=articles().find(x=>x.k===k),q=ajuster(x,+v);q===x.base?delete S.aj[k]:S.aj[k]={q,u:x.u,base:x.base}},
   nbg({v}){const[a,b]=bornes(),n=a!==b?(+v>0?b:a):a+ +v;for(const r of choisies())regler(r,n)},
   pers(d){S.pers=Math.max(1,S.pers+ +d.v)},
   plusI(){const l=S.br.ing;l.push(vierge(l.at(-1)));setTimeout(()=>$$('.ei .n').at(-1).focus())},
@@ -391,7 +405,7 @@ const A={
   async terminer(){const n=S.ses.act.filter(a=>!a.t).length;if(!n||await dire(`${n} action${n>1?'s':''} non réalisée${n>1?'s':''}. Les recettes incomplètes ne seront pas comptées dans les statistiques.`,'Terminer'))terminer()},
   stat({id}){U.stat=id},retourS(){U.stat=null}
 };
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;await A[b.dataset.a](b.dataset);sauver();rendre()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;await A[b.dataset.a](b.dataset);purger();sauver();rendre()});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.tagName==='TEXTAREA')haut(t);
   if(d.c){S.rec[d.id][d.c]=t.value;sauver()}
   if(d.e){const k=d.e.split('.');if(k.length===1)S.br[k[0]]=t.value;else S.br[k[0]][k[1]][k[2]]=k[2]==='qte'?lire(t.value):t.value;sauver()}});
