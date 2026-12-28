@@ -118,7 +118,11 @@ dialog p{margin-bottom:18px}dialog .tete{justify-content:flex-end}
 @media(hover:hover){.ligne .nom:hover b,.bar:hover b,nav button:hover,.seg button:hover,.btn:hover{color:var(--brique)}}
 @media(prefers-reduced-motion:no-preference){.act,.orb i,.coche{transition:background-color .15s}}
 @media(max-width:699px){.duo[data-ouvert="0"]>.pan:nth-child(2),.duo[data-ouvert="1"]>.pan:nth-child(1){display:none}.duo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}.tete .btn:not(.ico){padding:0 14px}}
-.choix{display:none}
+nav .choix{display:none}
+.choix button{display:flex;align-items:center;font-weight:700;line-height:1.2;text-align:left;color:var(--c1)}
+.choix .coche{border-color:var(--c2)}.choix [aria-checked=true]>.coche{background:var(--c2);border-color:var(--c2)}.choix [aria-checked=false]>span:last-child{opacity:.55}
+.pan>.choix{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.pan>.choix button{gap:8px;min-height:44px;max-width:100%;padding:6px 14px 6px 10px;border-radius:14px;background:var(--fond);font-size:15px}.pan>.choix [aria-checked=false]{background:var(--carte)}
 @media(min-width:700px){
  .duo{display:grid;grid-template-columns:minmax(270px,5fr) minmax(0,9fr);grid-template-rows:minmax(0,1fr);min-height:0}
  .duo>.pan+.pan{padding-left:4px}
@@ -136,9 +140,8 @@ dialog p{margin-bottom:18px}dialog .tete{justify-content:flex-end}
  nav button{height:50px;padding:0 20px}
  nav button.on::before{top:12px;bottom:12px;right:auto;width:4px;height:auto;border-radius:0 4px 4px 0}
  nav.fen{max-height:calc(100% - 32px)}nav>button{flex:none}
- .choix{display:block;overflow:auto;min-height:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--trait)}
- .choix button{display:flex;align-items:center;gap:10px;width:100%;height:auto;min-height:48px;padding:7px 12px 7px 16px;font-size:14px;line-height:1.2;white-space:normal;text-align:left;color:var(--c1)}
- .choix .coche{border-color:var(--c2)}.choix [aria-checked=true]>.coche{background:var(--c2);border-color:var(--c2)}.choix [aria-checked=false]>span:last-child{opacity:.55}
+ .pan>.choix{display:none}nav .choix{display:block;overflow:auto;min-height:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--trait)}
+ nav .choix button{gap:10px;width:100%;height:auto;min-height:48px;padding:7px 12px 7px 16px;font-size:14px;white-space:normal}
 }
 @media(max-width:389px){.outils{gap:6px}.outils .ico{width:42px}.outils .btn:last-child{padding:0 12px}}
 .aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{width:78px;line-height:1.15;font-size:16px;text-align:center!important}
@@ -199,7 +202,7 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227,1108595227,1692571543],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776,2208650776,1978394406],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093,1129526093,24378873],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639,2827983501,2308478756],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373,731787247,1841626514],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202,1880465202,3166531527],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440,741198440,885243496],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328,1406226328,3791409799],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812,1001881812,3106656756],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614,3071846614,1719206517],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976,893516976,1339065136],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082,3583093922,4100432237],"ing":[3559966819],"com":[2593064117]},"nems":{"et":[1185881225,1784603873],"ing":[],"com":[]},"wok":{"et":[4184036966,734944068],"ing":[],"com":[]},"yakitori":{"et":[1147925694,4132299440],"ing":[],"com":[]},"bouillon":{"et":[517579203,493552122],"ing":[],"com":[]},"lasagnes":{"et":[3339571111,3391629141],"ing":[],"com":[]},"hachis":{"et":[1455763049,3833249197],"ing":[],"com":[]},"cannellonis":{"et":[1190618064,1791761688],"ing":[],"com":[]},"bouletalie":{"et":[546596872,2038460290],"ing":[],"com":[]},"moussaka":{"et":[2277012578,3802348754],"ing":[],"com":[]},"chili":{"et":[2695434098,3928499822],"ing":[],"com":[]},"courgettes":{"et":[3961172661,3371533524],"ing":[],"com":[]},"canard":{"et":[3110996400,2418487471],"ing":[],"com":[]},"gratin":{"et":[1803314861,721635114],"ing":[],"com":[]},"bourguignon":{"et":[3168654036,3962616249],"ing":[],"com":[]},"carbonnade":{"et":[532071226,1711016285],"ing":[],"com":[]},"blanquette":{"et":[2164151694,2222631856],"ing":[],"com":[]},"basquaise":{"et":[1719911685,1910307662],"ing":[],"com":[]},"curry":{"et":[3702408065,1428723045],"ing":[],"com":[]},"filetmignon":{"et":[812330922,3609245904],"ing":[],"com":[]},"tajine":{"et":[3979575757,4201811388],"ing":[],"com":[]},"veaucarottes":{"et":[375069839,3196681549],"ing":[],"com":[]},"rougail":{"et":[2022015598,1937604704],"ing":[],"com":[]},"dahl":{"et":[3330852604,3903132130],"ing":[],"com":[]},"pointchiche":{"et":[16691067,2405070227],"ing":[],"com":[]},"saumon":{"et":[4231501034,2390904387],"ing":[],"com":[]},"quiches":{"et":[4091562354,3799212208],"ing":[],"com":[]},"bololentilles":{"et":[700474317,3849033184],"ing":[],"com":[]},"veloute":{"et":[3765525894,752163391],"ing":[],"com":[]},"emince":{"et":[2471322229,970733126],"ing":[],"com":[]}};
 </script>
 <script>
-const VERSION='1.10';
+const VERSION='1.11';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
@@ -388,6 +391,8 @@ function vCaddie(){const l=caddie(),t=S.tri.caddie;
   return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>t==='recette'?`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`:`<div class="case ${x.off?'off':''}"><button class="prend" role="checkbox" aria-checked="${!x.off}" data-a="prend" data-k="${esc(x.k)}"><span class="coche"></span><span class="t">${esc(x.nom)}</span></button><span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.off||!x.q?'disabled':''}>−</button><output class="q">${affiche(x)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span></div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
 const rien=()=>`<div class="vide">Aucun ingrédient sélectionné<button class="btn" data-a="tab" data-v="recettes">Choisir des recettes</button></div>`;
 
+// Filtre par recette : sous le menu quand il est à droite, sinon en haut de la préparation
+const choix=()=>`<div class="choix">${S.ses.rec.map((r,n)=>`<button style="${teinte(r.c)}" role="checkbox" aria-checked="${!S.ses.cache?.includes(n)}" data-a="voir" data-n="${n}"><span class="coche"></span><span>${esc(r.nom)}</span></button>`).join('')}</div>`;
 function vPrep(){const s=S.ses;
   if(!s){const l=choisies();return`<div class="pan" data-p="lance"><div class="fen plein">${l.length?`<div class="tete"><h1>Préparation</h1></div><div>${l.map(r=>`<div class="ligne">${orb(r)}<span class="nom"><b>${esc(r.nom)}</b></span></div>`).join('')}</div><button class="btn fort" style="margin-top:14px" data-a="lancer">Lancer la préparation</button>`:rien().replace('Aucun ingrédient sélectionné','Aucune recette sélectionnée')}</div></div>`}
   const chrono=S.tri.prep==='chrono',a=s.act.map((x,n)=>({...x,n})),tout=a.every(x=>x.t);
@@ -395,7 +400,7 @@ function vPrep(){const s=S.ses;
   const nbe={};for(const x of a)if(x.ph)x.num=nbe[x.r]=(nbe[x.r]||0)+1;
   const carte=x=>{const r=s.rec[x.r];return`<button class="act" style="${teinte(r.c)}" role="checkbox" aria-checked="${!!x.t}" data-a="fait" data-n="${x.n}"><span class="t"><small><span>${esc(chrono?r.nom:PHASES[x.ph])}</span>${x.num?`<span class="num">${x.num}/${nbe[x.r]}</span>`:''}</small>${colonnes(x.txt)}</span><span class="coche"></span></button>`};
   const v=a.filter(x=>!s.cache?.includes(x.r)),g=chrono?grouper(v,x=>x.g).map(([,v])=>[PHASES[v[0].ph],v]):grouper(v,x=>x.r).map(([k,v])=>[s.rec[k].nom,v]);
-  return`<div class="pan" data-p="prep"><div class="fen tete">${seg('prep',[['chrono','Chronologie'],['recette','Recette']])}<button class="btn ${tout?'fort':''}" data-a="terminer">Terminer</button></div>${g.map(([k,v])=>`<div class="fen nu"><h2 style="padding:0 4px 10px">${esc(k)}</h2><div class="acts">${v.map(carte).join('')}</div></div>`).join('')}</div>`}
+  return`<div class="pan" data-p="prep"><div class="fen tete">${seg('prep',[['chrono','Chronologie'],['recette','Recette']])}<button class="btn ${tout?'fort':''}" data-a="terminer">Terminer</button></div>${choix()}${g.map(([k,v])=>`<div class="fen nu"><h2 style="padding:0 4px 10px">${esc(k)}</h2><div class="acts">${v.map(carte).join('')}</div></div>`).join('')}</div>`}
 
 function vStats(){const l=stats(),x=l.find(e=>e.id===U.stat)||(innerWidth>=700?l[0]:null);
   const max=Math.max(...l.map(e=>e.moy)),m2=x&&Math.max(...x.l.map(e=>e.ms));
@@ -409,7 +414,7 @@ const VUES={recettes:['Recettes',vRecettes],caddie:['Caddie',vCaddie],prep:['Pr�
 function rendre(){
   const pos=Object.fromEntries($$('.pan').map(p=>[p.dataset.p,p.scrollTop])),f=document.activeElement,k=f?.dataset?.a&&`[data-a="${f.dataset.a}"]`+['id','i','n','k','v'].map(x=>f.dataset[x]!=null?`[data-${x}="${f.dataset[x]}"]`:'').join('');
   $('#vue').innerHTML=VUES[U.tab][1]();
-  $('nav').innerHTML=Object.entries(VUES).map(([v,[t]])=>`<button class="${v===U.tab?'on':''}" data-a="tab" data-v="${v}" ${v===U.tab?'aria-current="page"':''}>${t}</button>`).join('')+(U.tab==='prep'&&S.ses?`<div class="choix">${S.ses.rec.map((r,n)=>`<button style="${teinte(r.c)}" role="checkbox" aria-checked="${!S.ses.cache?.includes(n)}" data-a="voir" data-n="${n}"><span class="coche"></span><span>${esc(r.nom)}</span></button>`).join('')}</div>`:'');
+  $('nav').innerHTML=Object.entries(VUES).map(([v,[t]])=>`<button class="${v===U.tab?'on':''}" data-a="tab" data-v="${v}" ${v===U.tab?'aria-current="page"':''}>${t}</button>`).join('')+(U.tab==='prep'&&S.ses?choix():'');
   for(const p of $$('.pan'))if(pos[p.dataset.p])p.scrollTop=pos[p.dataset.p];
   $$('textarea').forEach(hauteur);if(k)$(k)?.focus({preventScroll:true})}
 
