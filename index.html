@@ -213,12 +213,12 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227,1108595227,1692571543,1692571543],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776,2208650776,1978394406,1978394406],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093,1129526093,24378873,24378873],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639,2827983501,2308478756,3464997377],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373,731787247,1841626514,1841626514],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202,1880465202,3166531527,1366953896],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440,741198440,885243496,885243496],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328,1406226328,3791409799,3791409799],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812,1001881812,3106656756,3106656756],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614,3071846614,1719206517,1719206517],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976,893516976,1339065136,1339065136],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082,3583093922,4100432237,4100432237],"ing":[3559966819],"com":[2593064117]},"nems":{"et":[1185881225,1784603873,3572703955],"ing":[],"com":[]},"wok":{"et":[4184036966,734944068,2419370823],"ing":[],"com":[]},"yakitori":{"et":[1147925694,4132299440,4132299440,3725178224],"ing":[],"com":[]},"bouillon":{"et":[517579203,493552122,493552122,2468024525],"ing":[99628074,4057138872],"com":[2343149954]},"lasagnes":{"et":[3339571111,3391629141,3391629141],"ing":[],"com":[4203521093]},"hachis":{"et":[1455763049,3833249197,3833249197],"ing":[],"com":[201177624]},"cannellonis":{"et":[1190618064,1791761688,1791761688],"ing":[],"com":[751443437]},"bouletalie":{"et":[546596872,2038460290,2038460290],"ing":[],"com":[3439885060]},"moussaka":{"et":[2277012578,3802348754,3802348754],"ing":[],"com":[2064953765]},"chili":{"et":[2695434098,3928499822,825522773],"ing":[],"com":[3029881870]},"courgettes":{"et":[3961172661,3371533524,1394880024],"ing":[],"com":[2116890035]},"canard":{"et":[3110996400,2418487471,2500188292],"ing":[],"com":[1012656426]},"gratin":{"et":[1803314861,721635114,721635114],"ing":[],"com":[1107509366]},"bourguignon":{"et":[3168654036,3962616249,3962616249],"ing":[],"com":[1460182221]},"carbonnade":{"et":[532071226,1711016285,1711016285],"ing":[],"com":[2640055946]},"blanquette":{"et":[2164151694,2222631856,128741821],"ing":[],"com":[1353490441]},"basquaise":{"et":[1719911685,1910307662,1910307662],"ing":[],"com":[1026747816]},"curry":{"et":[3702408065,1428723045,1951446330],"ing":[],"com":[3309031054]},"filetmignon":{"et":[812330922,3609245904,1875443613],"ing":[],"com":[1383097344]},"tajine":{"et":[3979575757,4201811388,1125816439],"ing":[],"com":[4274090530]},"veaucarottes":{"et":[375069839,3196681549,2798224063],"ing":[],"com":[3220654968]},"rougail":{"et":[2022015598,1937604704,1313431942],"ing":[],"com":[731854581]},"dahl":{"et":[3330852604,3903132130,4017141721],"ing":[],"com":[1188359396]},"pointchiche":{"et":[16691067,2405070227,2775695931],"ing":[],"com":[3134270327]},"saumon":{"et":[4231501034,2390904387,1057033834],"ing":[],"com":[1987686574]},"quiches":{"et":[4091562354,3799212208,3799212208],"ing":[],"com":[3789574412]},"bololentilles":{"et":[700474317,3849033184,3849033184],"ing":[],"com":[1953023773]},"veloute":{"et":[3765525894,752163391,1934808503],"ing":[],"com":[1808405118]},"emince":{"et":[2471322229,970733126,4175020323],"ing":[],"com":[505251767]}};
 </script>
 <script>
-const VERSION='1.18';
+const VERSION='1.19';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
 // Rayons du Stock et du Caddie : ceux du drive, puis les produits non alimentaires
-const RAYONS2=[...RAYONS,'Cuisson et conservation','Entretien','Hygiène','Secours'];
+const RAYONS2=[...RAYONS,'Cuisson et conservation','Entretien','Hygiène','Maison et jardin'];
 // Catégorie -> rayon Match proposé par défaut
 const CATS={'Fruits et légumes':0,'Boucherie':1,'Poissonnerie':1,'Charcuterie':2,'Lait, fromage et œufs':4,'Féculents':7,'Épicerie':7,'Surgelés':6,'Boulangerie':3,'Boissons':9};
 const NCATS=Object.keys(CATS);
@@ -230,15 +230,18 @@ const PHASES=['Préparer','Mélanger','Laisser reposer','Laver et découper','Pr
 // Anciens types d'étape -> nouveaux
 const PH_NEUF=(a=>a>-1?PHASES[[0,1,2,3,3,3,4,5,5,5,6,8,5,9][a]]:null),neuf=ph=>PHASES.includes(ph)?ph:PH_NEUF(PHASES2.indexOf(ph))||'Cuire';
 const UNITES=['','g','kg','ml','cl','l','c. à c.','c. à s.','pincée','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','cuillère','bouquet','brin','bâton'];
-const UNITES2=['','g','kg','cl','l','sachet','paquet','boîte','pot','brique','bouteille','pack','plaquette','tablette','morceau','tête','tranche','rouleau','dose'];
+const UNITES2=['','g','kg','cl','l','sachet','paquet','boîte','pot','brique','bouteille','pack','plaquette','tablette','morceau','tête','tranche','rouleau','dose','sac','bidon'];
 // [texte, repère, fond d'action]
 const COUL=[['#1f5c3b','#3f8f63','#dcefdf'],['#8a2456','#c2548a','#fbdde9'],['#6e4b00','#b98207','#fdeab8'],['#8c2c1b','#cf5a43','#fcd9cf'],['#0d5560','#2c8a98','#d3ecf0'],['#54309b','#8562c9','#e6dcf8'],['#87420a','#d17a2c','#fde0c4'],['#43474f','#737a87','#e4e5ea']];
 
 // Stock type pour 1 semaine, 2 adultes et 2 enfants : rayon -> [produit, minimum, unité, suivi par niveau]
 const STOCK={
-'Fruits et légumes':[['Clémentines',1,'kg'],['Bananes',8,''],['Kiwis',6,''],['Oranges',1,'kg'],['Pommes',1,'kg'],['Pommes de terre',2,'kg'],['Carottes',1,'kg'],['Oignons',1,'kg'],['Poireaux',1,'kg'],['Salade',2,''],['Endives',500,'g'],['Céleri branche',1,''],['Champignons',250,'g'],['Ail',1,'tête']],
+'Fruits et légumes':[['Clémentines',1,'kg'],['Bananes',8,''],['Kiwis',6,''],['Oranges',1,'kg'],['Pommes',1,'kg'],['Pommes de terre',2,'kg'],['Carottes',1,'kg'],['Oignons',1,'kg'],['Poireaux',1,'kg'],['Salade',2,''],['Endives',500,'g'],['Céleri branche',1,''],['Champignons',250,'g'],['Ail',1,'tête'],
+  ['Poires',1,'kg'],['Fraises',500,'g'],['Framboises',250,'g'],['Cerises',500,'g'],['Groseilles',250,'g'],['Prunes',1,'kg'],['Rhubarbe',1,'kg'],
+  ['Mâche',150,'g'],['Épinards',500,'g'],['Navets',500,'g'],['Panais',500,'g'],['Topinambours',500,'g'],['Chou de Bruxelles',500,'g'],['Chou vert',1,''],['Chou rouge',1,''],['Chou blanc',1,''],['Chou kale',1,''],['Chou-fleur',1,''],['Brocoli',1,''],['Céleri-rave',1,''],['Betteraves rouges',500,'g'],['Butternut',1,''],['Potiron',1,'kg'],['Potimarron',1,''],['Patates douces',1,'kg'],
+  ['Radis',1,'botte'],['Asperges',1,'botte'],['Petits pois',500,'g'],['Haricots verts',500,'g'],['Concombre',1,''],['Courgettes',1,'kg'],['Tomates',1,'kg'],['Aubergines',2,''],['Poivrons',3,''],['Fenouil',2,'']],
 'Boucherie et poissonnerie':[['Bœuf haché',500,'g'],['Poulet',700,'g'],['Poisson',500,'g']],
-'Charcuterie et traiteur':[['Jambon',8,'tranche'],['Charcuterie sèche',1,'paquet']],
+'Charcuterie et traiteur':[['Jambon',8,'tranche']],
 'Pains et pâtisseries':[['Baguettes',7,''],['Pain de mie',1,'']],
 'Fromage, crèmerie et oeufs':[['Lait',6,'l'],['Œufs',20,''],['Beurre',2,'plaquette'],['Emmental râpé',2,'sachet'],['Comté',1,'morceau'],['Mozzarella',2,''],['Crème liquide',20,'cl']],
 'Yaourts, desserts et compotes':[['Yaourts',16,''],['Câlin',1,'pot'],['Compotes',8,'']],
@@ -247,9 +250,19 @@ const STOCK={
 'Épicerie sucrée':[['Farine',1,'kg'],['Sucre en poudre',1,'kg'],['Levure chimique',1,'paquet',1],['Céréales',2,'paquet'],['Biscuits',3,'paquet'],['Chocolat',2,'tablette'],['Miel ou confiture',1,'pot',1],['Café ou Ricoré',1,'paquet',1]],
 'Eaux, sodas, jus et sirops':[['Eau 6 × 1,5 l',2,'pack'],['Jus',2,'l']],
 'Cuisson et conservation':[['Papier aluminium',1,'rouleau',1],['Papier cuisson',1,'rouleau',1],['Film étirable',1,'rouleau',1],['Essuie-tout',2,'rouleau'],['Sacs de congélation',1,'boîte',1],['Étiquettes de congélation',1,'paquet',1],['Filtres à café',1,'paquet',1]],
-'Entretien':[['Liquide vaisselle',1,'bouteille',1],['Pastilles lave-vaisselle',10,''],['Produit de rinçage',1,'bouteille',1],['Lessive',1,'bouteille',1],['Éponges',2,''],['Sacs-poubelle',1,'rouleau',1],['Nettoyant multi-usage',1,'bouteille',1],['Lingettes',1,'paquet',1]],
+'Entretien':[['Liquide vaisselle',1,'bouteille',1],['Pastilles lave-vaisselle',10,''],['Produit de rinçage',1,'bouteille',1],['Lessive',1,'bouteille',1],['Éponges',2,''],['Sacs-poubelle',1,'rouleau',1],['Nettoyant multi-usage',1,'bouteille',1],['Lingettes',1,'paquet',1],['Sel adoucisseur',1,'sac',1]],
 'Hygiène':[['Papier toilette',8,'rouleau'],['Mouchoirs',1,'paquet'],['Dentifrice',1,'',1],['Gel douche',1,'',1],['Shampooing',1,'',1],['Savon mains',1,'',1]],
-'Secours':[['Pansements',1,'boîte',1],['Désinfectant',1,'',1],['Piles',1,'paquet',1],['Allumettes',1,'boîte',1]]};
+// Les 4 premières places sont celles de produits retirés : les identifiants suivent la position
+'Maison et jardin':[,,,,['Allume-feu',1,'boîte',1],['Essence tondeuse',1,'bidon',1],['Scotch',1,'rouleau',1]]};
+const RETIRES={'s2-1':'Charcuterie sèche','s13-0':'Pansements','s13-1':'Désinfectant','s13-2':'Piles','s13-3':'Allumettes'};
+// Mois de récolte ou de conservation locale (1 à 12), climat du Nord – Pas-de-Calais
+const SAISON=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.split(',').flatMap(p=>{const[a,b=a]=p.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)})])))({
+'Pommes':'1-5,8-12','Pommes de terre':'1-4,6-12','Carottes':'1-2,4-12','Oignons':'1-3,7-12','Poireaux':'1-4,9-12','Salade':'3,5-12','Endives':'1-3,11-12','Céleri branche':'1-3,7-12','Champignons':'1-12','Ail':'1-2,4-12',
+'Poires':'1-4,8-12','Fraises':'5-9','Framboises':'6-10','Cerises':'6-7','Groseilles':'6-7','Prunes':'8-10','Rhubarbe':'4-7',
+'Mâche':'1-3,10-12','Épinards':'1-11','Navets':'1-3,6-12','Panais':'1-2,9-12','Topinambours':'1-3,10-12','Chou de Bruxelles':'1-3,9-12','Chou vert':'1-2,8-12','Chou rouge':'8-12','Chou blanc':'8-12','Chou kale':'1-3,9-12','Chou-fleur':'3-11','Brocoli':'6-11','Céleri-rave':'1,9-12','Betteraves rouges':'7-12','Butternut':'9-12','Potiron':'9-12','Potimarron':'9-12','Patates douces':'1-2,9-12',
+'Radis':'5-10','Asperges':'4-6','Petits pois':'5-8','Haricots verts':'7-10','Concombre':'7-10','Courgettes':'6-10','Tomates':'7-10','Aubergines':'7-9','Poivrons':'7-10','Fenouil':'6-9'});
+// Suivis toute l'année, même hors saison
+const PERMANENTS=STOCK['Fruits et légumes'].slice(0,14).map(x=>x[0]);
 const SUIVIS=['Quantité','Niveau'],NIVEAUX=['Vide','Entamé','Plein'];
 
 /* ---------- Données ---------- */
@@ -272,7 +285,14 @@ if((S.v||0)<3){if(S.ses)for(const a of S.ses.act)a.ph=PHASES.indexOf(neuf(PHASES
 S.v=3;
 const stockType=()=>Object.entries(STOCK).flatMap(([rayon,l],a)=>l.map(([nom,min,u,n],b)=>({id:'s'+a+'-'+b,nom,min,u,suivi:SUIVIS[n?1:0],rayon,q:null})));
 // q : quantité ou niveau restant, null tant que le produit n'est pas vérifié
-S.stock??={date:'',l:stockType()};
+S.stock??={date:'',l:stockType(),v:2};
+// Liste de produits revue : une seule fois par appareil, sans rétablir ce qui a été supprimé
+function majStock(){if(S.stock.v>=2)return;S.stock.v=2;
+  S.stock.l=S.stock.l.filter(s=>RETIRES[s.id]!==s.nom);
+  for(const s of S.stock.l)if(s.rayon==='Secours')s.rayon='Maison et jardin';
+  const av=new Set(S.stock.l.map(s=>s.id)),base=['s11-8','s13-4','s13-5','s13-6'];
+  for(const s of stockType())if(!av.has(s.id)&&!Y?.e['stock:'+s.id]&&(base.includes(s.id)||/^s0-/.test(s.id)&&+s.id.slice(3)>=14))S.stock.l.push(s)}
+majStock();
 if(S.ses)U.tab='prep';
 function sauver(){prevoir();try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){dire('Enregistrement impossible : le stockage de Safari est plein ou bloqué.')}}
 
@@ -352,13 +372,13 @@ const choisies=()=>tri(Object.keys(S.sel).filter(id=>S.rec[id]).map(id=>S.rec[id
 /* ---------- Caddie ---------- */
 function caddie(){return choisies().flatMap(r=>r.ing.filter(i=>S.sel[r.id].ing.includes(i.id)).map(i=>({r:r.id,nom:i.nom,cat:i.cat,rayon:i.rayon,q:[[echelle(i,r),i.unite]]})))}
 // Ce qui s'achète à la pièce est arrondi à l'unité supérieure
-const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton','paquet','pack','plaquette','tablette','morceau','tête','rouleau','dose'];
+const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton','paquet','pack','plaquette','tablette','morceau','tête','rouleau','dose','sac','bidon'];
 const total=q=>q.filter(e=>e[0]!=null).map(([n,u])=>qte(PIECE.includes(u)?Math.ceil(n-1e-6):n,u)).join(' + ');
 
 // Même produit au magasin : ces noms sont réunis sur une seule ligne
-const PRODUIT=(o=>{const m={};for(const k in o)for(const n of o[k])m[cle(n)]=k;return m})({'Oignons':['Oignon','Gros oignon','Oignons jaunes'],'Bœuf haché':['Bœuf haché','Viande de bœuf hachée'],'Sel':['Sel','Sel marin'],'Mozzarella':['Mozzarella','Mozzarella égouttée'],'Riz':['Riz','Riz cru'],'Lentilles vertes':['Lentilles vertes','Lentilles vertes sèches'],'Parmesan':['Parmesan','Parmesan râpé'],'Poireaux':['Poireau','Blancs de poireaux'],'Cumin':['Cumin','Cumin moulu'],'Citron':['Citron','Citron bio'],'Citron vert':['Citron vert','Citron vert bio'],'Crème liquide':['Crème liquide','Crème entière'],'Courgettes':['Courgette','Courgettes de 230 g'],'Pommes de terre':['Pomme de terre','Pommes de terre farineuses'],'Blancs de poulet':['Blanc de poulet','Petits blancs de poulet'],'Persil':['Persil','Persil frais'],'Miel':['Miel','Miel de sapin'],'Moutarde':['Moutarde','Moutarde de Dijon','Moutarde douce'],'Chocolat noir':['Chocolat noir','Chocolat noir 70 %','Chocolat dessert'],'Poivrons':['Poivrons','Poivrons rouges','Poivrons rouges et verts'],'Huile neutre':['Huile','Huile neutre','Huile de tournesol','Huile de pépin de raisin ou d’arachide','Huile d’arachide ou de colza']});
+const PRODUIT=(o=>{const m={};for(const k in o)for(const n of o[k])m[cle(n)]=k;return m})({'Épinards':['Épinards','Épinards frais'],'Butternut':['Butternut','Chair de butternut'],'Oignons':['Oignon','Gros oignon','Oignons jaunes'],'Bœuf haché':['Bœuf haché','Viande de bœuf hachée'],'Sel':['Sel','Sel marin'],'Mozzarella':['Mozzarella','Mozzarella égouttée'],'Riz':['Riz','Riz cru'],'Lentilles vertes':['Lentilles vertes','Lentilles vertes sèches'],'Parmesan':['Parmesan','Parmesan râpé'],'Poireaux':['Poireau','Blancs de poireaux'],'Cumin':['Cumin','Cumin moulu'],'Citron':['Citron','Citron bio'],'Citron vert':['Citron vert','Citron vert bio'],'Crème liquide':['Crème liquide','Crème entière'],'Courgettes':['Courgette','Courgettes de 230 g'],'Pommes de terre':['Pomme de terre','Pommes de terre farineuses'],'Blancs de poulet':['Blanc de poulet','Petits blancs de poulet'],'Persil':['Persil','Persil frais'],'Miel':['Miel','Miel de sapin'],'Moutarde':['Moutarde','Moutarde de Dijon','Moutarde douce'],'Chocolat noir':['Chocolat noir','Chocolat noir 70 %','Chocolat dessert'],'Poivrons':['Poivrons','Poivrons rouges','Poivrons rouges et verts'],'Huile neutre':['Huile','Huile neutre','Huile de tournesol','Huile de pépin de raisin ou d’arachide','Huile d’arachide ou de colza']});
 // Poids moyen en grammes d'une pièce, pour additionner « 3 carottes » et « 175 g »
-const POIDS=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Carottes':{'':120},'Oignons':{'':130},'Céleri branche':{branche:45,'':500},'Ail':{gousse:5,'tête':50},'Beurre':{plaquette:250},'Comté':{morceau:250},'Mozzarella':{'':125},'Vinaigre':{bouteille:750},'Moutarde':{pot:200},'Sel':{paquet:1000},'Poivre':{pot:50},'Échalote':{'':30},'Poireaux':{'':180},'Courgettes':{'':230},'Pommes de terre':{'':150},'Blancs de poulet':{'':130},'Chocolat noir':{plaque:200},'Poivrons':{'':170},'Persil':{'bouquet':40,'c. à s.':4}});
+const POIDS=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Carottes':{'':120},'Oignons':{'':130},'Céleri branche':{branche:45,'':500},'Ail':{gousse:5,'tête':50},'Beurre':{plaquette:250},'Comté':{morceau:250},'Mozzarella':{'':125},'Vinaigre':{bouteille:750},'Moutarde':{pot:200},'Sel':{paquet:1000},'Poivre':{pot:50},'Échalote':{'':30},'Poireaux':{'':180},'Courgettes':{'':230},'Pommes de terre':{'':150},'Blancs de poulet':{'':130},'Chocolat noir':{plaque:200},'Poivrons':{'':170},'Poires':{'':160},'Patates douces':{'':250},'Aubergines':{'':250},'Tomates':{'':120},'Navets':{'':150},'Butternut':{'':1000},'Céleri-rave':{'':700},'Brocoli':{'':400},'Persil':{'bouquet':40,'c. à s.':4}});
 const CUIL={'c. à c.':5,'c. à s.':15,'cuillère':10,'pincée':.5};
 // Produits qui se commandent au litre : pas d'achat
 const LITRE=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Lait':1,'Huile d’olive':.5,'Huile neutre':.5,'Huile de friture':1,'Jus d’ananas':1,'Jus':1,'Soupe':1,'Jus d’orange':1,'Bière brune douce':1,'Coca-Cola, Sprite ou limonade':1,'Grenadine':.5});
@@ -400,7 +420,10 @@ if(Object.values(S.aj).some(a=>'base'in a)){const v=S.aj;S.aj={};
 const auMin=s=>s.suivi==='Niveau'?2:s.min;
 // Produits vérifiés et sous le minimum, à acheter ; un niveau « Entamé » suffit
 const catRayon=r=>NCATS.find(c=>RAYONS[CATS[c]]===r)||({'Yaourts, desserts et compotes':'Lait, fromage et œufs','Épicerie sucrée':'Épicerie','Vins, bières et alcools':'Boissons'})[r]||r;
-const manques=()=>S.stock.l.filter(s=>s.q!=null&&(s.suivi==='Niveau'?!s.q:s.q<s.min)).map(s=>({nom:s.nom,cat:catRayon(s.rayon),rayon:s.rayon,st:s,q:[[s.suivi==='Niveau'?s.min:+(s.min-s.q).toFixed(2),s.u]]}));
+const mois=()=>new Date().getMonth()+1;
+const enSaison=s=>s.rayon===RAYONS[0]&&!!SAISON[s.nom]?.includes(mois());
+const visible=s=>s.rayon!==RAYONS[0]||!SAISON[s.nom]||PERMANENTS.includes(s.nom)||enSaison(s);
+const manques=()=>S.stock.l.filter(s=>s.q!=null&&visible(s)&&(s.suivi==='Niveau'?!s.q:s.q<s.min)).map(s=>({nom:s.nom,cat:catRayon(s.rayon),rayon:s.rayon,st:s,q:[[s.suivi==='Niveau'?s.min:+(s.min-s.q).toFixed(2),s.u]]}));
 const cranStock=s=>s.u==='g'?s.min<500?50:100:s.u==='kg'?.25:s.u==='cl'?5:s.u==='l'?s.min>2?1:.5:1;
 // Les achats, recettes déduites, rejoignent le stock
 function ranger(){for(const x of articles()){if(x.off||!x.st.length)continue;
@@ -475,11 +498,11 @@ function vCaddie(){const c=caddie(),m=manques(),l=[...c,...m],t=S.tri.caddie;
   return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils">${c.length?`<span>Personnes</span>${pas('nbg',plage())}`:''}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>t==='recette'?`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`:`<div class="case ${x.off?'off':''}"><button class="prend" role="checkbox" aria-checked="${!x.off}" data-a="prend" data-k="${esc(x.k)}"><span class="coche"></span><span class="t">${esc(x.nom)}</span></button><span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.off||!x.q?'disabled':''}>−</button><output class="q">${affiche(x)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span></div>`).join('')}</div>`).join('')}</div>${m.length?'<button class="btn fort" data-a="courses">Courses faites</button>':''}`:rien()}</div></div>`}
 const rien=()=>`<div class="vide">Aucun ingrédient sélectionné<button class="btn" data-a="tab" data-v="recettes">Choisir des recettes</button></div>`;
 
-function vStock(){if(S.bs)return vEditStock();const l=S.stock.l;
+function vStock(){if(S.bs)return vEditStock();const l=S.stock.l.filter(visible),titre='De saison : '+new Date().toLocaleDateString('fr-FR',{month:'long'});
   const ligne=s=>{const n=s.suivi==='Niveau',e=esc(s.nom),etat=s.q==null?'false':s.q<(n?1:s.min)?'mixed':'true';
     return`<div class="case"><button class="prend" role="checkbox" aria-checked="${etat}" data-a="stOk" data-id="${s.id}"><span class="coche"></span><span class="t">${e}</span></button>${n?`<span class="seg niv">${[0,1,2].map(v=>`<button class="${s.q===v?'on':''}" aria-pressed="${s.q===v}" data-a="stNiv" data-id="${s.id}" data-v="${v}" aria-label="${e} : ${NIVEAUX[v]}">${NIVEAUX[v]}</button>`).join('')}</span>`
       :`<span class="aju"><button data-a="stAj" data-id="${s.id}" data-v="-1" aria-label="Moins de ${e}" ${s.q===0?'disabled':''}>−</button><output class="q">${s.q==null?'–':nb(s.q)}<small>/ ${qte(s.min,s.u)}</small></output><button data-a="stAj" data-id="${s.id}" data-v="1" aria-label="Plus de ${e}">+</button></span>`}</div>`};
-  return`<div class="pan" data-p="stock"><div class="fen plein"><div class="tete"><h1>Stock</h1><button class="btn" data-a="inventaire" ${l.some(s=>s.q!=null)?'':'disabled'}>Nouvel inventaire</button><button class="btn" data-a="stModif">Modifier</button></div><p class="date">${S.stock.date?'Inventaire du '+jour(S.stock.date):''}</p><div class="cols">${grouper(l,s=>s.rayon,RAYONS2).map(([k,v])=>`<div class="grp"><h2>${esc(k)}</h2>${v.map(ligne).join('')}</div>`).join('')}</div></div></div>`}
+  return`<div class="pan" data-p="stock"><div class="fen plein"><div class="tete"><h1>Stock</h1><button class="btn" data-a="inventaire" ${l.some(s=>s.q!=null)?'':'disabled'}>Nouvel inventaire</button><button class="btn" data-a="stModif">Modifier</button></div><p class="date">${S.stock.date?'Inventaire du '+jour(S.stock.date):''}</p><div class="cols">${grouper(l,s=>enSaison(s)?titre:s.rayon,[titre,...RAYONS2]).map(([k,v])=>`<div class="grp"><h2>${esc(k)}</h2>${v.map(ligne).join('')}</div>`).join('')}</div></div></div>`}
 function vEditStock(){const l=S.bs.map((s,n)=>({...s,n}));
   return`<div class="pan" data-p="editS"><div class="fen tete"><h1>Stock</h1><button class="btn" data-a="stAnnuler">Annuler</button><button class="btn fort" data-a="stEnreg">Enregistrer</button></div>${RAYONS2.map(k=>`<div class="fen"><h2>${esc(k)}</h2>${l.filter(s=>s.rayon===k).map(s=>`<div class="ei"><input class="n" data-e="st.${s.n}.nom" value="${esc(s.nom)}" placeholder="Produit" aria-label="Produit" autocomplete="off"><input class="q" data-e="st.${s.n}.min" value="${s.min==null?'':String(s.min).replace('.',',')}" placeholder="Min." aria-label="Minimum" inputmode="decimal" autocomplete="off"><select class="u" data-e="st.${s.n}.u" aria-label="Unité">${opt(UNITES2,s.u)}</select><button class="btn ico s" data-a="stMoins" data-n="${s.n}" aria-label="Retirer">×</button><select class="c" data-e="st.${s.n}.suivi" aria-label="Suivi">${opt(SUIVIS,s.suivi)}</select><select class="r" data-e="st.${s.n}.rayon" aria-label="Rayon">${opt(RAYONS2,s.rayon)}</select></div>`).join('')}<button class="btn" data-a="stPlus" data-v="${esc(k)}">+ Produit</button></div>`).join('')}</div>`}
 
@@ -659,7 +682,7 @@ async function activer(code){if(code.length<8)return dire('Le code doit contenir
       if(vide&&moi[k]!=='null'&&(g==='hist'||g==='rec'||g==='avis'&&!k.endsWith(':neuf')&&la.get('rec:'+id)!=='null'))plus[k]=moi[k]}
     const{tri:t,vus}=S;Object.assign(S,{rec:{},sel:{},nb:{},aj:{},ses:null,hist:[],tri:t,vus});
     if(r.items.some(x=>x.k.startsWith('stock:')))S.stock={date:'',l:[]};
-    recevoir(r.items);Y.n=r.n;
+    recevoir(r.items);majStock();Y.n=r.n;
     for(const k in plus){Y.e[k]=[plus[k],Date.now()];Y.att[k]=1;poser(k,JSON.parse(plus[k]))}
     U.fiche=null}
   U.sync='Active';sauver();garder();await synchroniser()}
