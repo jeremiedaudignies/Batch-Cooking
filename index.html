@@ -29,7 +29,7 @@ em{font-style:normal;font-weight:700;color:var(--brique)}
 .fen.nu{padding-top:8px}
 
 nav.fen{display:flex;justify-content:space-between;border-radius:0;padding:0 12px var(--b);box-shadow:0 -1px 0 var(--trait)}
-nav button{font-weight:700;font-size:clamp(11.5px,3.35vw,16px);height:54px;color:var(--doux);position:relative;white-space:nowrap}
+nav button{font-weight:700;font-size:clamp(11.5px,2.9vw,16px);height:54px;color:var(--doux);position:relative;white-space:nowrap}
 nav button.on{color:var(--brique)}
 nav button.on::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:0 0 3px 3px;background:var(--brique)}
 
@@ -145,7 +145,7 @@ nav .choix{display:none}
  nav .choix button{gap:10px;width:100%;height:auto;min-height:48px;padding:7px 12px 7px 16px;font-size:14px;white-space:normal}
 }
 @media(max-width:389px){.outils{gap:6px}.outils .ico{width:42px}.outils .btn:last-child{padding:0 12px}}
-.aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{width:78px;line-height:1.15;font-size:16px;text-align:center!important}
+.aju{display:flex;align-items:center;flex:none;margin-right:-6px}.aju output{width:86px;line-height:1.15;font-size:16px;text-align:center!important}
 .aju button{position:relative;width:40px;height:44px;display:grid;place-items:center;font-size:21px;font-weight:700}.aju button::before{content:'';position:absolute;inset:6px 4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #dccbbb}.aju button:active::before{background:#b3341f22}.aju button:disabled{opacity:.35}
 .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fen.plein>.seg{margin-top:12px;width:max-content;max-width:100%}
@@ -153,6 +153,10 @@ nav .choix{display:none}
 .prend{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:10px}.case:has(.prend){gap:4px}
 .off .prend .t,.off output{opacity:.45}.off output{text-decoration:line-through}
 
+[aria-checked=mixed]>.coche{background:var(--ambre);border-color:var(--ambre)}[aria-checked=mixed]>.coche::after{content:'';width:12px;height:3px;border-radius:2px;background:var(--encre)}
+.date{margin:4px 0 12px;color:var(--doux)}.btn:disabled{opacity:.35}
+.aju output small{display:block;font-size:14px;font-weight:500;color:var(--doux)}
+.seg.niv{margin:0;flex:none}.seg.niv button{padding:0 9px;font-size:14px;min-height:38px}
 .seg.note{margin-top:8px;width:max-content;max-width:100%}.seg.note button{display:flex;align-items:center;gap:7px}.seg.note .tri{border-width:5px}.seg.note .tri.b{border-top:8px solid;border-bottom:0}.seg.note .tri.h{border-bottom:8px solid;border-top:0}
 .res{display:flex;flex-wrap:wrap;gap:0 12px}.res:empty{display:none}.res b{display:inline;font-size:inherit;color:var(--brique)}
 .code{width:190px;flex:0 1 auto}
@@ -209,10 +213,12 @@ const RECETTES=[
 const ANCIEN={"pizza":{"et":[1507707902,1108595227,1108595227,1692571543,1692571543],"ing":[932681718],"com":[669631053]},"noix":{"et":[4277874685,2208650776,2208650776,1978394406,1978394406],"ing":[1751731400],"com":[1653902668]},"poire":{"et":[2575931635,1129526093,1129526093,24378873,24378873],"ing":[1395841637],"com":[3043057089]},"burger":{"et":[3947830373,1889452639,2827983501,2308478756,3464997377],"ing":[4052325582],"com":[5858885]},"sablee":{"et":[4172054111,561190373,731787247,1841626514,1841626514],"ing":[1981139070],"com":[5858885]},"gaufre":{"et":[1774469706,1880465202,1880465202,3166531527,1366953896],"ing":[2634173841],"com":[157037002]},"vinaigrette":{"et":[951632348,741198440,741198440,885243496,885243496],"ing":[3710646716],"com":[5858885]},"borabora":{"et":[3245323247,1406226328,1406226328,3791409799,3791409799],"ing":[113694783],"com":[1860484401]},"ganache":{"et":[3057868494,1001881812,1001881812,3106656756,3106656756],"ing":[2082794520],"com":[231691906]},"buche":{"et":[3341138325,3071846614,3071846614,1719206517,1719206517],"ing":[1315675493],"com":[1210802487]},"punch":{"et":[4089354277,893516976,893516976,1339065136,1339065136],"ing":[4056547385],"com":[5858885]},"boulettes":{"et":[3117245564,432231082,3583093922,4100432237,4100432237],"ing":[3559966819],"com":[2593064117]},"nems":{"et":[1185881225,1784603873,3572703955],"ing":[],"com":[]},"wok":{"et":[4184036966,734944068,2419370823],"ing":[],"com":[]},"yakitori":{"et":[1147925694,4132299440,4132299440,3725178224],"ing":[],"com":[]},"bouillon":{"et":[517579203,493552122,493552122,2468024525],"ing":[99628074,4057138872],"com":[2343149954]},"lasagnes":{"et":[3339571111,3391629141,3391629141],"ing":[],"com":[4203521093]},"hachis":{"et":[1455763049,3833249197,3833249197],"ing":[],"com":[201177624]},"cannellonis":{"et":[1190618064,1791761688,1791761688],"ing":[],"com":[751443437]},"bouletalie":{"et":[546596872,2038460290,2038460290],"ing":[],"com":[3439885060]},"moussaka":{"et":[2277012578,3802348754,3802348754],"ing":[],"com":[2064953765]},"chili":{"et":[2695434098,3928499822,825522773],"ing":[],"com":[3029881870]},"courgettes":{"et":[3961172661,3371533524,1394880024],"ing":[],"com":[2116890035]},"canard":{"et":[3110996400,2418487471,2500188292],"ing":[],"com":[1012656426]},"gratin":{"et":[1803314861,721635114,721635114],"ing":[],"com":[1107509366]},"bourguignon":{"et":[3168654036,3962616249,3962616249],"ing":[],"com":[1460182221]},"carbonnade":{"et":[532071226,1711016285,1711016285],"ing":[],"com":[2640055946]},"blanquette":{"et":[2164151694,2222631856,128741821],"ing":[],"com":[1353490441]},"basquaise":{"et":[1719911685,1910307662,1910307662],"ing":[],"com":[1026747816]},"curry":{"et":[3702408065,1428723045,1951446330],"ing":[],"com":[3309031054]},"filetmignon":{"et":[812330922,3609245904,1875443613],"ing":[],"com":[1383097344]},"tajine":{"et":[3979575757,4201811388,1125816439],"ing":[],"com":[4274090530]},"veaucarottes":{"et":[375069839,3196681549,2798224063],"ing":[],"com":[3220654968]},"rougail":{"et":[2022015598,1937604704,1313431942],"ing":[],"com":[731854581]},"dahl":{"et":[3330852604,3903132130,4017141721],"ing":[],"com":[1188359396]},"pointchiche":{"et":[16691067,2405070227,2775695931],"ing":[],"com":[3134270327]},"saumon":{"et":[4231501034,2390904387,1057033834],"ing":[],"com":[1987686574]},"quiches":{"et":[4091562354,3799212208,3799212208],"ing":[],"com":[3789574412]},"bololentilles":{"et":[700474317,3849033184,3849033184],"ing":[],"com":[1953023773]},"veloute":{"et":[3765525894,752163391,1934808503],"ing":[],"com":[1808405118]},"emince":{"et":[2471322229,970733126,4175020323],"ing":[],"com":[505251767]}};
 </script>
 <script>
-const VERSION='1.17';
+const VERSION='1.18';
 /* ---------- Référentiels ---------- */
 // Rayons alimentaires du drive Match, noms et ordre du site
 const RAYONS=['Fruits et légumes','Boucherie et poissonnerie','Charcuterie et traiteur','Pains et pâtisseries','Fromage, crèmerie et oeufs','Yaourts, desserts et compotes','Surgelés','Épicerie salée','Épicerie sucrée','Eaux, sodas, jus et sirops','Vins, bières et alcools'];
+// Rayons du Stock et du Caddie : ceux du drive, puis les produits non alimentaires
+const RAYONS2=[...RAYONS,'Cuisson et conservation','Entretien','Hygiène','Secours'];
 // Catégorie -> rayon Match proposé par défaut
 const CATS={'Fruits et légumes':0,'Boucherie':1,'Poissonnerie':1,'Charcuterie':2,'Lait, fromage et œufs':4,'Féculents':7,'Épicerie':7,'Surgelés':6,'Boulangerie':3,'Boissons':9};
 const NCATS=Object.keys(CATS);
@@ -224,11 +230,30 @@ const PHASES=['Préparer','Mélanger','Laisser reposer','Laver et découper','Pr
 // Anciens types d'étape -> nouveaux
 const PH_NEUF=(a=>a>-1?PHASES[[0,1,2,3,3,3,4,5,5,5,6,8,5,9][a]]:null),neuf=ph=>PHASES.includes(ph)?ph:PH_NEUF(PHASES2.indexOf(ph))||'Cuire';
 const UNITES=['','g','kg','ml','cl','l','c. à c.','c. à s.','pincée','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','cuillère','bouquet','brin','bâton'];
+const UNITES2=['','g','kg','cl','l','sachet','paquet','boîte','pot','brique','bouteille','pack','plaquette','tablette','morceau','tête','tranche','rouleau','dose'];
 // [texte, repère, fond d'action]
 const COUL=[['#1f5c3b','#3f8f63','#dcefdf'],['#8a2456','#c2548a','#fbdde9'],['#6e4b00','#b98207','#fdeab8'],['#8c2c1b','#cf5a43','#fcd9cf'],['#0d5560','#2c8a98','#d3ecf0'],['#54309b','#8562c9','#e6dcf8'],['#87420a','#d17a2c','#fde0c4'],['#43474f','#737a87','#e4e5ea']];
 
+// Stock type pour 1 semaine, 2 adultes et 2 enfants : rayon -> [produit, minimum, unité, suivi par niveau]
+const STOCK={
+'Fruits et légumes':[['Clémentines',1,'kg'],['Bananes',8,''],['Kiwis',6,''],['Oranges',1,'kg'],['Pommes',1,'kg'],['Pommes de terre',2,'kg'],['Carottes',1,'kg'],['Oignons',1,'kg'],['Poireaux',1,'kg'],['Salade',2,''],['Endives',500,'g'],['Céleri branche',1,''],['Champignons',250,'g'],['Ail',1,'tête']],
+'Boucherie et poissonnerie':[['Bœuf haché',500,'g'],['Poulet',700,'g'],['Poisson',500,'g']],
+'Charcuterie et traiteur':[['Jambon',8,'tranche'],['Charcuterie sèche',1,'paquet']],
+'Pains et pâtisseries':[['Baguettes',7,''],['Pain de mie',1,'']],
+'Fromage, crèmerie et oeufs':[['Lait',6,'l'],['Œufs',20,''],['Beurre',2,'plaquette'],['Emmental râpé',2,'sachet'],['Comté',1,'morceau'],['Mozzarella',2,''],['Crème liquide',20,'cl']],
+'Yaourts, desserts et compotes':[['Yaourts',16,''],['Câlin',1,'pot'],['Compotes',8,'']],
+'Surgelés':[['Légumes verts',1,'kg'],['Poisson ou plat de secours',1,'']],
+'Épicerie salée':[['Pâtes',1,'kg'],['Riz',500,'g'],['Semoule',500,'g'],['Lentilles vertes',500,'g'],['Thon',2,'boîte'],['Sardines',2,'boîte'],['Tomates pelées ou sauce tomate',4,'boîte'],['Maïs',1,'boîte'],['Soupe',1,'l'],['Huile d’olive',1,'l',1],['Huile de tournesol',1,'l',1],['Vinaigre',1,'bouteille',1],['Moutarde',1,'pot',1],['Sel',1,'paquet',1],['Poivre',1,'pot',1],['Bouillon cube',1,'boîte',1]],
+'Épicerie sucrée':[['Farine',1,'kg'],['Sucre en poudre',1,'kg'],['Levure chimique',1,'paquet',1],['Céréales',2,'paquet'],['Biscuits',3,'paquet'],['Chocolat',2,'tablette'],['Miel ou confiture',1,'pot',1],['Café ou Ricoré',1,'paquet',1]],
+'Eaux, sodas, jus et sirops':[['Eau 6 × 1,5 l',2,'pack'],['Jus',2,'l']],
+'Cuisson et conservation':[['Papier aluminium',1,'rouleau',1],['Papier cuisson',1,'rouleau',1],['Film étirable',1,'rouleau',1],['Essuie-tout',2,'rouleau'],['Sacs de congélation',1,'boîte',1],['Étiquettes de congélation',1,'paquet',1],['Filtres à café',1,'paquet',1]],
+'Entretien':[['Liquide vaisselle',1,'bouteille',1],['Pastilles lave-vaisselle',10,''],['Produit de rinçage',1,'bouteille',1],['Lessive',1,'bouteille',1],['Éponges',2,''],['Sacs-poubelle',1,'rouleau',1],['Nettoyant multi-usage',1,'bouteille',1],['Lingettes',1,'paquet',1]],
+'Hygiène':[['Papier toilette',8,'rouleau'],['Mouchoirs',1,'paquet'],['Dentifrice',1,'',1],['Gel douche',1,'',1],['Shampooing',1,'',1],['Savon mains',1,'',1]],
+'Secours':[['Pansements',1,'boîte',1],['Désinfectant',1,'',1],['Piles',1,'paquet',1],['Allumettes',1,'boîte',1]]};
+const SUIVIS=['Quantité','Niveau'],NIVEAUX=['Vide','Entamé','Plein'];
+
 /* ---------- Données ---------- */
-let S={pers:4,nb:{},aj:{},rec:{},vus:[],sel:{},ses:null,hist:[],tri:{caddie:'rayon',prep:'chrono'},br:null};
+let S={pers:4,nb:{},aj:{},rec:{},vus:[],sel:{},ses:null,hist:[],tri:{caddie:'rayon',prep:'chrono'},br:null,stock:null,bs:null};
 const U={tab:'recettes',fiche:null,stat:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}
 let Y=null;try{Y=JSON.parse(localStorage.getItem(CLE+'-sync'))}catch(e){}
@@ -245,6 +270,9 @@ if(!S.v&&S.ses)for(const a of S.ses.act)a.ph=PHASES2.indexOf(PHASES1[a.ph]);
 if((S.v||0)<3){if(S.ses)for(const a of S.ses.act)a.ph=PHASES.indexOf(neuf(PHASES2[a.ph]));
   for(const r of[...Object.values(S.rec),S.br])if(r)for(const e of r.et)e.ph=neuf(e.ph)}
 S.v=3;
+const stockType=()=>Object.entries(STOCK).flatMap(([rayon,l],a)=>l.map(([nom,min,u,n],b)=>({id:'s'+a+'-'+b,nom,min,u,suivi:SUIVIS[n?1:0],rayon,q:null})));
+// q : quantité ou niveau restant, null tant que le produit n'est pas vérifié
+S.stock??={date:'',l:stockType()};
 if(S.ses)U.tab='prep';
 function sauver(){prevoir();try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){dire('Enregistrement impossible : le stockage de Safari est plein ou bloqué.')}}
 
@@ -261,7 +289,7 @@ const nb=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const lire=t=>{const n=parseFloat(String(t).replace(',','.'));return isFinite(n)&&n>0?n:null};
 const FAM={g:['g',1],kg:['g',1000],ml:['ml',1],cl:['ml',10],l:['ml',1000]};
 const arr=(q,u)=>u==='g'||u==='ml'?Math.max(1,Math.round(q)):q;
-function qte(q,u){if(q==null)return'';q=arr(q,u);const inv=!u||FAM[u]||u.startsWith('c.');return nb(q)+(u?' '+u+(inv||q<2?'':'s'):'')}
+function qte(q,u){if(q==null)return'';q=arr(q,u);const inv=!u||FAM[u]||u.startsWith('c.');return nb(q)+(u?' '+u+(inv||q<2?'':u.endsWith('eau')?'x':'s'):'')}
 // Nombre de personnes choisi sur la fiche, sinon celui de la recette
 const pour=r=>S.nb[r.id]??r.pers;
 const echelle=(i,r)=>i.qte==null?null:i.qte*pour(r)/r.pers;
@@ -324,34 +352,38 @@ const choisies=()=>tri(Object.keys(S.sel).filter(id=>S.rec[id]).map(id=>S.rec[id
 /* ---------- Caddie ---------- */
 function caddie(){return choisies().flatMap(r=>r.ing.filter(i=>S.sel[r.id].ing.includes(i.id)).map(i=>({r:r.id,nom:i.nom,cat:i.cat,rayon:i.rayon,q:[[echelle(i,r),i.unite]]})))}
 // Ce qui s'achète à la pièce est arrondi à l'unité supérieure
-const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton'];
+const PIECE=['','gousse','tranche','feuille','branche','botte','sachet','boîte','pot','brique','bouteille','plaque','bouquet','brin','bâton','paquet','pack','plaquette','tablette','morceau','tête','rouleau','dose'];
 const total=q=>q.filter(e=>e[0]!=null).map(([n,u])=>qte(PIECE.includes(u)?Math.ceil(n-1e-6):n,u)).join(' + ');
 
 // Même produit au magasin : ces noms sont réunis sur une seule ligne
-const PRODUIT=(o=>{const m={};for(const k in o)for(const n of o[k])m[cle(n)]=k;return m})({'Oignons':['Oignon','Gros oignon','Oignons jaunes'],'Bœuf haché':['Bœuf haché','Viande de bœuf hachée'],'Sel':['Sel','Sel marin'],'Parmesan':['Parmesan','Parmesan râpé'],'Poireaux':['Poireau','Blancs de poireaux'],'Cumin':['Cumin','Cumin moulu'],'Citron':['Citron','Citron bio'],'Citron vert':['Citron vert','Citron vert bio'],'Crème liquide':['Crème liquide','Crème entière'],'Courgettes':['Courgette','Courgettes de 230 g'],'Pommes de terre':['Pomme de terre','Pommes de terre farineuses'],'Blancs de poulet':['Blanc de poulet','Petits blancs de poulet'],'Persil':['Persil','Persil frais'],'Miel':['Miel','Miel de sapin'],'Moutarde':['Moutarde','Moutarde de Dijon','Moutarde douce'],'Chocolat noir':['Chocolat noir','Chocolat noir 70 %','Chocolat dessert'],'Poivrons':['Poivrons','Poivrons rouges','Poivrons rouges et verts'],'Huile neutre':['Huile','Huile neutre','Huile de tournesol','Huile de pépin de raisin ou d’arachide','Huile d’arachide ou de colza']});
+const PRODUIT=(o=>{const m={};for(const k in o)for(const n of o[k])m[cle(n)]=k;return m})({'Oignons':['Oignon','Gros oignon','Oignons jaunes'],'Bœuf haché':['Bœuf haché','Viande de bœuf hachée'],'Sel':['Sel','Sel marin'],'Mozzarella':['Mozzarella','Mozzarella égouttée'],'Riz':['Riz','Riz cru'],'Lentilles vertes':['Lentilles vertes','Lentilles vertes sèches'],'Parmesan':['Parmesan','Parmesan râpé'],'Poireaux':['Poireau','Blancs de poireaux'],'Cumin':['Cumin','Cumin moulu'],'Citron':['Citron','Citron bio'],'Citron vert':['Citron vert','Citron vert bio'],'Crème liquide':['Crème liquide','Crème entière'],'Courgettes':['Courgette','Courgettes de 230 g'],'Pommes de terre':['Pomme de terre','Pommes de terre farineuses'],'Blancs de poulet':['Blanc de poulet','Petits blancs de poulet'],'Persil':['Persil','Persil frais'],'Miel':['Miel','Miel de sapin'],'Moutarde':['Moutarde','Moutarde de Dijon','Moutarde douce'],'Chocolat noir':['Chocolat noir','Chocolat noir 70 %','Chocolat dessert'],'Poivrons':['Poivrons','Poivrons rouges','Poivrons rouges et verts'],'Huile neutre':['Huile','Huile neutre','Huile de tournesol','Huile de pépin de raisin ou d’arachide','Huile d’arachide ou de colza']});
 // Poids moyen en grammes d'une pièce, pour additionner « 3 carottes » et « 175 g »
-const POIDS=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Carottes':{'':120},'Oignons':{'':130},'Céleri branche':{branche:45},'Échalote':{'':30},'Poireaux':{'':180},'Courgettes':{'':230},'Pommes de terre':{'':150},'Blancs de poulet':{'':130},'Chocolat noir':{plaque:200},'Poivrons':{'':170},'Persil':{'bouquet':40,'c. à s.':4}});
+const POIDS=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Carottes':{'':120},'Oignons':{'':130},'Céleri branche':{branche:45,'':500},'Ail':{gousse:5,'tête':50},'Beurre':{plaquette:250},'Comté':{morceau:250},'Mozzarella':{'':125},'Vinaigre':{bouteille:750},'Moutarde':{pot:200},'Sel':{paquet:1000},'Poivre':{pot:50},'Échalote':{'':30},'Poireaux':{'':180},'Courgettes':{'':230},'Pommes de terre':{'':150},'Blancs de poulet':{'':130},'Chocolat noir':{plaque:200},'Poivrons':{'':170},'Persil':{'bouquet':40,'c. à s.':4}});
 const CUIL={'c. à c.':5,'c. à s.':15,'cuillère':10,'pincée':.5};
 // Produits qui se commandent au litre : pas d'achat
-const LITRE=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Lait':1,'Huile d’olive':.5,'Huile neutre':.5,'Huile de friture':1,'Jus d’ananas':1,'Jus d’orange':1,'Bière brune douce':1,'Coca-Cola, Sprite ou limonade':1,'Grenadine':.5});
+const LITRE=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[cle(k),v])))({'Lait':1,'Huile d’olive':.5,'Huile neutre':.5,'Huile de friture':1,'Jus d’ananas':1,'Jus':1,'Soupe':1,'Jus d’orange':1,'Bière brune douce':1,'Coca-Cola, Sprite ou limonade':1,'Grenadine':.5});
 // Convertit une quantité vers l'unité de commande, null si c'est impossible
 function convertir(n,u,k,vers){if(u===vers)return n;
   const un=x=>FAM[x]?FAM[x][1]:POIDS[k]?.[x]??CUIL[x],a=un(u),b=un(vers);return a&&b?n*a/b:null}
 function unite(k,l){const a=x=>l.some(e=>e[1]===x);if(LITRE[k])return'l';if(!l.length)return'';
+  const s=l.find(e=>e[2]&&!FAM[e[1]]);if(s&&l.every(e=>convertir(e[0],e[1],k,s[1])!=null))return s[1];
   if(a('bouquet'))return'bouquet';if(l.some(e=>FAM[e[1]]?.[0]==='g'))return'g';if(l.some(e=>FAM[e[1]]))return'cl';
   if(new Set(l.map(e=>e[1])).size>1&&l.every(e=>POIDS[k]?.[e[1]]))return'g';return a('c. à s.')?'c. à s.':l[0][1]}
 const haut=(n,c)=>+(Math.ceil(n/c-1e-6)*c).toFixed(2);
 const arrondi=(n,u,k)=>u==='l'?haut(n,LITRE[k]||.25):u==='g'?haut(n,n<1000?5:50):u==='c. à c.'||u==='c. à s.'?haut(n,.5):haut(n,1);
 // Lignes à commander : une par produit, avec le choix manuel s'il existe
 function articles(){const m=new Map;
-  for(const x of caddie()){const nom=PRODUIT[cle(x.nom)]||x.nom,k=cle(nom),[n,u]=x.q[0];
-    if(!m.has(k))m.set(k,{k,nom,noms:new Set,cat:x.cat,rayon:x.rayon,l:[]});const d=m.get(k);d.noms.add(x.nom);if(n!=null)d.l.push([n,u])}
+  for(const x of[...caddie(),...manques()]){const nom=PRODUIT[cle(x.nom)]||x.nom,k=cle(nom),[n,u]=x.q[0];
+    if(!m.has(k))m.set(k,{k,nom,noms:new Set,cat:x.cat,rayon:x.rayon,l:[]});const d=m.get(k);d.noms.add(x.nom);if(n!=null)d.l.push([n,u,x.st])}
   const out=[];
-  for(const d of m.values()){const u=unite(d.k,d.l),nom=d.noms.size>1&&!PRODUIT[d.k]?nu(d.nom):d.nom,reste=new Map;let t=d.l.length?0:null;
-    for(const[n,v]of d.l){const c=convertir(n,v,d.k,u);if(c==null)reste.set(v,(reste.get(v)||0)+n);else t+=c}
-    const a=(k,u,n)=>{const base=n==null?null:arrondi(n,u,d.k),j=S.aj[k]||{},q=j.q==null?null:convertir(j.q,j.u,d.k,u);
-      out.push({k,p:d.k,nom,cat:d.cat,rayon:d.rayon,u,base,q:q??base,off:!!j.off})};
-    a(d.k,u,t);for(const[v,n]of reste)a(d.k+'|'+v,v,n)}
+  for(const d of m.values()){const u=unite(d.k,d.l),nom=d.noms.size>1&&!PRODUIT[d.k]?nu(d.nom):d.nom,parts=new Map([[u,null]]);
+    for(const[n,v,st]of d.l){const c=convertir(n,v,d.k,u),w=c==null?v:u,p=parts.get(w)||{rec:0,st:[]};parts.set(w,p);
+      st?p.st.push([st,c??n]):p.rec+=c??n}
+    for(const[v,p]of parts){if(!p&&parts.size>1)continue;
+      // Un produit suivi par niveau couvre aussi les recettes : pas d'addition
+      const k=v===u?d.k:d.k+'|'+v,cpt=p?.st.filter(([s])=>s.suivi!=='Niveau').reduce((a,[,n])=>a+n,0),niv=p?.st.filter(([s])=>s.suivi==='Niveau').map(([,n])=>n),
+        base=p?arrondi(Math.max(p.rec+cpt,...niv),v,d.k):null,j=S.aj[k]||{},q=j.q==null?null:convertir(j.q,j.u,d.k,v);
+      out.push({k,p:d.k,nom,cat:d.cat,rayon:d.rayon,u:v,base,q:q??base,off:!!j.off,rec:p?.rec||0,st:p?.st||[]})}}
   return tri(out,x=>x.nom)}
 const affiche=x=>x.q==null?'':x.u==='g'&&x.q>=1000?qte(x.q/1000,'kg'):qte(x.q,x.u);
 // Un choix manuel reste tant que le produit est dans le Caddie
@@ -363,6 +395,19 @@ if(Object.values(S.aj).some(a=>'base'in a)){const v=S.aj;S.aj={};
   for(const o in v){const[c]=o.split('|'),k=cle(PRODUIT[c]||c),{q,u}=v[o];
     if(q)S.aj[k]={q,u};else if(!S.aj[k])S.aj[k]={off:true}}
   for(const x of articles()){const a=S.aj[x.k];if(a?.q&&convertir(a.q,a.u,x.p,x.u)==null)delete S.aj[x.k]}}
+
+/* ---------- Stock ---------- */
+const auMin=s=>s.suivi==='Niveau'?2:s.min;
+// Produits vérifiés et sous le minimum, à acheter ; un niveau « Entamé » suffit
+const catRayon=r=>NCATS.find(c=>RAYONS[CATS[c]]===r)||({'Yaourts, desserts et compotes':'Lait, fromage et œufs','Épicerie sucrée':'Épicerie','Vins, bières et alcools':'Boissons'})[r]||r;
+const manques=()=>S.stock.l.filter(s=>s.q!=null&&(s.suivi==='Niveau'?!s.q:s.q<s.min)).map(s=>({nom:s.nom,cat:catRayon(s.rayon),rayon:s.rayon,st:s,q:[[s.suivi==='Niveau'?s.min:+(s.min-s.q).toFixed(2),s.u]]}));
+const cranStock=s=>s.u==='g'?s.min<500?50:100:s.u==='kg'?.25:s.u==='cl'?5:s.u==='l'?s.min>2?1:.5:1;
+// Les achats, recettes déduites, rejoignent le stock
+function ranger(){for(const x of articles()){if(x.off||!x.st.length)continue;
+  let b=Math.max(0,(x.q||0)-x.rec);
+  x.st.forEach(([s,n],i)=>{if(s.suivi==='Niveau'){if(x.q)s.q=2;return}
+    const v=i===x.st.length-1?b:Math.min(b,n),a=convertir(v,x.u,x.p,s.u)??v,c=cranStock(s),q=s.q+a+1e-6;s.q=+Math.max(Math.floor(q/c)*c,Math.min(q,s.min)).toFixed(2);b-=v});
+  delete S.aj[x.k]}}
 
 /* ---------- Session ---------- */
 // Fusionne les étapes par phase sans jamais inverser l'ordre interne d'une recette
@@ -421,14 +466,22 @@ function vEditeur(){const b=S.br;
 const pas=(a,v,id='')=>`<div class="nbp"><button class="btn ico" data-a="${a}" data-id="${id}" data-v="-1" aria-label="Moins" ${v<2?'disabled':''}>−</button><output>${v}</output><button class="btn ico" data-a="${a}" data-id="${id}" data-v="1" aria-label="Plus">+</button></div>`;
 
 // Texte à coller, rangé par rayon Match
-const liste=()=>grouper(articles().filter(x=>!x.off),x=>x.rayon,RAYONS).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(x.q==null?'':' : '+affiche(x))).join('\n')).join('\n\n');
+const liste=()=>grouper(articles().filter(x=>!x.off),x=>x.rayon,RAYONS2).map(([k,v])=>k+'\n'+v.map(x=>'- '+x.nom+(x.q==null?'':' : '+affiche(x))).join('\n')).join('\n\n');
 // Nombre de personnes commun aux recettes du Caddie, ou plage si elles diffèrent
 const bornes=()=>{const n=choisies().filter(r=>S.sel[r.id].ing.length).map(pour);return[Math.min(...n),Math.max(...n)]};
 const plage=()=>{const[a,b]=bornes();return a===b?a:a+' à '+b};
-function vCaddie(){const l=caddie(),t=S.tri.caddie;
-  const g=t==='recette'?grouper(l,x=>x.r).map(([k,v])=>[S.rec[k].nom,tri(v,x=>x.nom),S.sel[k].c]):t==='cat'?grouper(articles(),x=>x.cat,NCATS):grouper(articles(),x=>x.rayon,RAYONS);
-  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils"><span>Personnes</span>${pas('nbg',plage())}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>t==='recette'?`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`:`<div class="case ${x.off?'off':''}"><button class="prend" role="checkbox" aria-checked="${!x.off}" data-a="prend" data-k="${esc(x.k)}"><span class="coche"></span><span class="t">${esc(x.nom)}</span></button><span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.off||!x.q?'disabled':''}>−</button><output class="q">${affiche(x)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span></div>`).join('')}</div>`).join('')}</div>`:rien()}</div></div>`}
+function vCaddie(){const c=caddie(),m=manques(),l=[...c,...m],t=S.tri.caddie;
+  const g=t==='recette'?grouper(l,x=>x.r||'').map(([k,v])=>[k?S.rec[k].nom:'Stock',tri(v,x=>x.nom),k?S.sel[k].c:null]):t==='cat'?grouper(articles(),x=>x.cat,NCATS):grouper(articles(),x=>x.rayon,RAYONS2);
+  return`<div class="pan" data-p="caddie"><div class="fen tete">${seg('caddie',[['recette','Recette'],['cat','Catégorie'],['rayon','Rayon Match']])}</div><div class="fen plein">${l.length?`<div class="tete outils">${c.length?`<span>Personnes</span>${pas('nbg',plage())}`:''}<button class="btn" data-a="copier">${U.copie?'Copié':'Copier'}</button></div><div class="cols">${g.map(([k,v,c])=>`<div class="grp"><h2>${c==null?'':`<i class="puce" style="${teinte(c)}"></i>`}${esc(k)}</h2>${v.map(x=>t==='recette'?`<div class="case"><span class="t">${esc(x.nom)}</span><span class="q">${total(x.q)}</span></div>`:`<div class="case ${x.off?'off':''}"><button class="prend" role="checkbox" aria-checked="${!x.off}" data-a="prend" data-k="${esc(x.k)}"><span class="coche"></span><span class="t">${esc(x.nom)}</span></button><span class="aju"><button data-a="aj" data-k="${esc(x.k)}" data-v="-1" aria-label="Moins de ${esc(x.nom)}" ${x.off||!x.q?'disabled':''}>−</button><output class="q">${affiche(x)}</output><button data-a="aj" data-k="${esc(x.k)}" data-v="1" aria-label="Plus de ${esc(x.nom)}">+</button></span></div>`).join('')}</div>`).join('')}</div>${m.length?'<button class="btn fort" data-a="courses">Courses faites</button>':''}`:rien()}</div></div>`}
 const rien=()=>`<div class="vide">Aucun ingrédient sélectionné<button class="btn" data-a="tab" data-v="recettes">Choisir des recettes</button></div>`;
+
+function vStock(){if(S.bs)return vEditStock();const l=S.stock.l;
+  const ligne=s=>{const n=s.suivi==='Niveau',e=esc(s.nom),etat=s.q==null?'false':s.q<(n?1:s.min)?'mixed':'true';
+    return`<div class="case"><button class="prend" role="checkbox" aria-checked="${etat}" data-a="stOk" data-id="${s.id}"><span class="coche"></span><span class="t">${e}</span></button>${n?`<span class="seg niv">${[0,1,2].map(v=>`<button class="${s.q===v?'on':''}" aria-pressed="${s.q===v}" data-a="stNiv" data-id="${s.id}" data-v="${v}" aria-label="${e} : ${NIVEAUX[v]}">${NIVEAUX[v]}</button>`).join('')}</span>`
+      :`<span class="aju"><button data-a="stAj" data-id="${s.id}" data-v="-1" aria-label="Moins de ${e}" ${s.q===0?'disabled':''}>−</button><output class="q">${s.q==null?'–':nb(s.q)}<small>/ ${qte(s.min,s.u)}</small></output><button data-a="stAj" data-id="${s.id}" data-v="1" aria-label="Plus de ${e}">+</button></span>`}</div>`};
+  return`<div class="pan" data-p="stock"><div class="fen plein"><div class="tete"><h1>Stock</h1><button class="btn" data-a="inventaire" ${l.some(s=>s.q!=null)?'':'disabled'}>Nouvel inventaire</button><button class="btn" data-a="stModif">Modifier</button></div><p class="date">${S.stock.date?'Inventaire du '+jour(S.stock.date):''}</p><div class="cols">${grouper(l,s=>s.rayon,RAYONS2).map(([k,v])=>`<div class="grp"><h2>${esc(k)}</h2>${v.map(ligne).join('')}</div>`).join('')}</div></div></div>`}
+function vEditStock(){const l=S.bs.map((s,n)=>({...s,n}));
+  return`<div class="pan" data-p="editS"><div class="fen tete"><h1>Stock</h1><button class="btn" data-a="stAnnuler">Annuler</button><button class="btn fort" data-a="stEnreg">Enregistrer</button></div>${RAYONS2.map(k=>`<div class="fen"><h2>${esc(k)}</h2>${l.filter(s=>s.rayon===k).map(s=>`<div class="ei"><input class="n" data-e="st.${s.n}.nom" value="${esc(s.nom)}" placeholder="Produit" aria-label="Produit" autocomplete="off"><input class="q" data-e="st.${s.n}.min" value="${s.min==null?'':String(s.min).replace('.',',')}" placeholder="Min." aria-label="Minimum" inputmode="decimal" autocomplete="off"><select class="u" data-e="st.${s.n}.u" aria-label="Unité">${opt(UNITES2,s.u)}</select><button class="btn ico s" data-a="stMoins" data-n="${s.n}" aria-label="Retirer">×</button><select class="c" data-e="st.${s.n}.suivi" aria-label="Suivi">${opt(SUIVIS,s.suivi)}</select><select class="r" data-e="st.${s.n}.rayon" aria-label="Rayon">${opt(RAYONS2,s.rayon)}</select></div>`).join('')}<button class="btn" data-a="stPlus" data-v="${esc(k)}">+ Produit</button></div>`).join('')}</div>`}
 
 // Filtre par recette : sous le menu quand il est à droite, sinon en haut de la préparation
 const choix=()=>`<div class="choix">${S.ses.rec.map((r,n)=>`<button style="${teinte(r.c)}" role="checkbox" aria-checked="${!S.ses.cache?.includes(n)}" data-a="voir" data-n="${n}"><span class="coche"></span><span>${esc(r.nom)}</span></button>`).join('')}</div>`;
@@ -449,7 +502,7 @@ function vStats(){const l=stats(),x=l.find(e=>e.id===U.stat)||(innerWidth>=700?l
 
 const vParam=()=>`<div class="pan" data-p="param"><div class="fen plein"><h1>Paramètres</h1><div class="ligne" style="margin-top:8px"><span class="nom">Nombre de personnes des nouvelles recettes</span>${pas('pers',S.pers)}</div>${RELAIS?`<div class="ligne"><span class="nom">Synchronisation${Y?`<small>${U.sync||'Connexion…'}</small>`:''}</span>${Y?'<button class="btn" data-a="couper">Désactiver</button>':'<input class="code" id="code" placeholder="Code" aria-label="Code de synchronisation" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"><button class="btn" data-a="activer">Activer</button>'}</div>`:''}<div class="ligne"><span class="nom">Version ${VERSION}</span><button class="btn" data-a="maj">Forcer la mise à jour</button></div></div></div>`;
 
-const VUES={recettes:['Recettes',vRecettes],caddie:['Caddie',vCaddie],prep:['Préparation',vPrep],stats:['Statistiques',vStats],param:['Paramètres',vParam]};
+const VUES={recettes:['Recettes',vRecettes],stock:['Stock',vStock],caddie:['Caddie',vCaddie],prep:['Préparation',vPrep],stats:['Statistiques',vStats],param:['Paramètres',vParam]};
 function rendre(){
   const pos=Object.fromEntries($$('.pan').map(p=>[p.dataset.p,p.scrollTop])),f=document.activeElement,k=f?.dataset?.a&&`[data-a="${f.dataset.a}"]`+['id','i','n','k','v'].map(x=>f.dataset[x]!=null?`[data-${x}="${f.dataset[x]}"]`:'').join('');
   $('#vue').innerHTML=VUES[U.tab][1]();
@@ -466,6 +519,7 @@ function dire(t,oui){return new Promise(ok=>{const d=$('dialog');d.innerHTML=`<p
 const vierge=(p={})=>({id:uid(),nom:'',qte:null,unite:'',cat:p.cat||NCATS[0],rayon:p.rayon||RAYONS[0]});
 const brouillon=r=>{S.br=structuredClone(r);S.br0=JSON.stringify(S.br)};
 const regler=(r,n)=>{n=Math.max(1,n);n===r.pers?delete S.nb[r.id]:S.nb[r.id]=n};
+const enStock=id=>{S.stock.date=iso();return S.stock.l.find(s=>s.id===id)};
 const A={
   tab(d){U.tab=d.v},
   // Relit la page sans passer par le cache, puis recharge si la version a changé
@@ -501,6 +555,17 @@ const A={
   aj({k,v}){const x=articles().find(x=>x.k===k);if(x.off)return void delete S.aj[k].off;
     const q=ajuster(x,+v);if(q)S.aj[k]={q,u:x.u};else S.aj[k]={...S.aj[k],off:true}},
   prend({k}){const a=S.aj[k]||{};a.off?delete a.off:a.off=true;a.off||a.q!=null?S.aj[k]=a:delete S.aj[k]},
+  stOk({id}){const s=enStock(id);s.q=s.q===auMin(s)?null:auMin(s)},
+  stNiv({id,v}){const s=enStock(id);s.q=s.q===+v?null:+v},
+  stAj({id,v}){const s=enStock(id),c=cranStock(s),q=s.q??(+v>0?0:s.min);s.q=Math.max(0,+((+v>0?Math.floor(q/c+1e-6)+1:Math.ceil(q/c-1e-6)-1)*c).toFixed(2))},
+  async inventaire(){if(await dire('Remettre tous les produits à « non vérifié » ?','Nouvel inventaire'))for(const s of S.stock.l)s.q=null},
+  async courses(){if(await dire('Ajouter les achats du Caddie au stock ?','Courses faites'))ranger()},
+  stModif(){S.bs=structuredClone(S.stock.l);S.bs0=JSON.stringify(S.bs)},
+  async stAnnuler(){if(JSON.stringify(S.bs)===S.bs0||await dire('Abandonner les modifications ?','Abandonner'))S.bs=null},
+  stEnreg(){const av=Object.fromEntries(S.stock.l.map(s=>[s.id,s]));
+    const vus=new Set(JSON.parse(S.bs0).map(s=>s.id)),ailleurs=S.stock.l.filter(s=>!vus.has(s.id));S.stock.l=S.bs.filter(s=>s.nom.trim()).map(s=>{const a=av[s.id];return{...s,nom:s.nom.trim(),min:s.min||1,q:a&&a.u===s.u&&a.suivi===s.suivi?a.q:null}}).concat(ailleurs);S.bs=null},
+  stPlus({v}){S.bs.push({id:uid(),nom:'',min:1,u:'',suivi:SUIVIS[0],rayon:v,q:null});const n=S.bs.length-1;setTimeout(()=>$(`[data-e="st.${n}.nom"]`).focus())},
+  stMoins({n}){S.bs.splice(n,1)},
   nbg({v}){const[a,b]=bornes(),n=a!==b?(+v>0?b:a):a+ +v;for(const r of choisies())regler(r,n)},
   pers(d){S.pers=Math.max(1,S.pers+ +d.v)},
   plusI(){const l=S.br.ing;l.push(vierge(l.at(-1)));setTimeout(()=>$$('.ei .n').at(-1).focus())},
@@ -519,7 +584,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.note){const r=S.rec[d.id];r[d.note]=lireNote(t.value);if(r[d.note]!=null)r.neuf=false;$('[data-a=neuf]')?.setAttribute('aria-checked',!!r.neuf);const z=$(`[data-res="${d.id}"]`);if(z)z.innerHTML=resume(r);sauver();return}
   if(t.tagName==='TEXTAREA')hauteur(t);
   if(d.c){S.rec[d.id][d.c]=t.value;sauver()}
-  if(d.e){const k=d.e.split('.');if(k.length===1)S.br[k[0]]=t.value;else S.br[k[0]][k[1]][k[2]]=k[2]==='qte'?lire(t.value):t.value;sauver()}});
+  if(d.e){const k=d.e.split('.');if(k.length===1)S.br[k[0]]=t.value;else if(k[0]==='st')S.bs[k[1]][k[2]]=k[2]==='min'?lire(t.value):t.value;else S.br[k[0]][k[1]][k[2]]=k[2]==='qte'?lire(t.value):t.value;sauver()}});
 document.addEventListener('change',e=>{const o=e.target.dataset;if(o.note){const n=S.rec[o.id][o.note]=lireNote(e.target.value);e.target.value=n==null?'':nb(n);sauver();return}
   const k=(e.target.dataset.e||'').split('.'),i=k[0]==='ing'&&S.br.ing[k[1]];if(!i)return;
   const r=$(`[data-e="ing.${k[1]}.rayon"]`);
@@ -541,30 +606,38 @@ function aplatir(){const m={};const p=(k,v)=>{m[k]=JSON.stringify(v??null)};
   for(const[n,o]of[['sel',S.sel],['nb',S.nb],['aj',S.aj]])for(const k in o)p(n+':'+k,o[k]);
   for(const h of S.hist){h.id??='h'+empreinte(JSON.stringify(h));p('hist:'+h.id,h)}
   if(S.ses){const{cache,...s}=S.ses;p('ses',{...s,act:s.act.map(({t,...a})=>a)});s.act.forEach((a,n)=>{if(a.t)p(`act:${s.debut}:${n}`,a.t)})}
+  for(const{id,q,...s}of S.stock.l){p('stock:'+id,s);p('stq:'+id,q)}p('stdate',S.stock.date||null);
   return m}
+const GROUPES=['pers','rec','avis','sel','nb','aj','hist','ses','act','stock','stq','stdate'];
 // Repère ce qui a changé sur cet appareil depuis le dernier passage
 function reperer(){const m=aplatir(),la=Date.now();
   for(const k of new Set([...Object.keys(m),...Object.keys(Y.e)])){const v=m[k]??'null',e=Y.e[k];if((e?e[0]:'null')===v)continue;
-    Y.e[k]=[v,e?Math.max(la,e[1]+1):/^(rec|avis):/.test(k)&&RECETTES.some(r=>r.id===k.split(':')[1])&&!k.endsWith(':neuf')&&v===livre(k)?1:la];Y.att[k]=1}}
+    Y.e[k]=[v,e?Math.max(la,e[1]+1):/^(rec|avis):/.test(k)&&RECETTES.some(r=>r.id===k.split(':')[1])&&!k.endsWith(':neuf')&&v===livre(k)||k.startsWith('stock:')&&v===typeStock(k)?1:la];Y.att[k]=1}}
+const typeStock=k=>{const{id,q,...s}=stockType().find(s=>'stock:'+s.id===k)||{};return JSON.stringify(s)};
 const livre=k=>{const[g,id,a]=k.split(':'),r={...RECETTES.find(r=>r.id===id)};if(g==='avis')return JSON.stringify(r[a]||null);for(const a of AVIS)delete r[a];return JSON.stringify(r)};
 function poser(k,v){const[g,a,b]=k.split(':'),reste=k.slice(g.length+1);
   if(g==='pers')S.pers=v||4;
   else if(g==='rec'){if(v){const o=S.rec[a];S.rec[a]=v;for(const x of AVIS)v[x]=o?o[x]:JSON.parse(Y.e[`avis:${a}:${x}`]?.[0]||'null');S.rec[a].com??='';S.rec[a].date??='';if(!S.vus.includes(a)&&RECETTES.some(r=>r.id===a))S.vus.push(a)}else delete S.rec[a]}
   else if(g==='avis'){if(S.rec[a])S.rec[a][b]=v??(b==='com'||b==='date'?'':null)}
   else if(g==='sel'||g==='nb'||g==='aj')v==null?delete S[g][reste]:S[g][reste]=v;
+  else if(g==='stdate')S.stock.date=v||'';
+  else if(g==='stock'){const l=S.stock.l,n=l.findIndex(s=>s.id===a);if(!v){if(n>=0)l.splice(n,1)}else{const s={id:a,...v,q:JSON.parse(Y.e['stq:'+a]?.[0]||'null')};n<0?l.push(s):l[n]=s}}
+  else if(g==='stq'){const s=S.stock.l.find(s=>s.id===a);if(s)s.q=v}
   else if(g==='hist'){S.hist=S.hist.filter(h=>h.id!==a);if(v)S.hist.push(v);S.hist.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0)}
   else if(g==='ses'){const c=S.ses?.debut===v?.debut?S.ses?.cache:undefined;S.ses=v;if(v){if(c)v.cache=c;v.act.forEach((x,n)=>{const t=JSON.parse(Y.e[`act:${v.debut}:${n}`]?.[0]||'null');if(t)x.t=t})}}
   else if(g==='act'&&S.ses?.debut===+a&&S.ses.act[b])S.ses.act[b].t=v}
-function recevoir(l){const n=[];for(const{k,v,t}of l){const e=Y.e[k];if(e&&(e[1]>t||e[0]===v)){if(e[0]===v&&t>e[1])e[1]=t;continue}Y.e[k]=[v,t];delete Y.att[k];n.push([k,v])}
+function recevoir(l){const n=[];for(const{k,v,t}of l){if(!GROUPES.includes(k.split(':')[0]))continue;const e=Y.e[k];if(e&&(e[1]>t||e[0]===v)){if(e[0]===v&&t>e[1])e[1]=t;continue}Y.e[k]=[v,t];delete Y.att[k];n.push([k,v])}
   for(const[k,v]of n)poser(k,JSON.parse(v));
   if(n.length){for(const id in S.sel)if(!S.rec[id])delete S.sel[id];
     if(!S.ses)delete U.pret;localStorage.setItem(CLE,JSON.stringify(S));U.arendre=true}
   afficher()}
 // Ne redessine jamais l'écran pendant une saisie
-function afficher(){if(!U.arendre||$('dialog')?.open||S.br||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))return;U.arendre=false;rendre()}
-async function appeler(o){const p=await fetch(RELAIS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o),signal:AbortSignal.timeout(20000)});return{s:p.status,...await p.json()}}
+function afficher(){if(!U.arendre||$('dialog')?.open||S.br||S.bs||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))return;U.arendre=false;rendre()}
+async function appeler(o){const p=await fetch(RELAIS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:2,...o}),signal:AbortSignal.timeout(20000)});return{s:p.status,...await p.json()}}
 let enCours=false,minuteur=0;
 async function synchroniser(){if(!Y||!RELAIS||enCours)return;enCours=true;const y=Y,av=U.sync;
+  // Appareil activé avant l'arrivée du Stock : tout relire une fois
+  if(Y.v!==2){Y.v=2;Y.n=0}
   try{reperer();const env=Object.keys(Y.att),moi=env.map(k=>({k,v:Y.e[k][0],t:Y.e[k][1]}));garder();
     const r=await appeler({code:Y.code,depuis:Y.n,items:moi});if(Y!==y)return;
     if(!r.items)U.sync=r.erreur==='code'?'Code refusé':'Serveur indisponible';
@@ -578,13 +651,14 @@ async function activer(code){if(code.length<8)return dire('Le code doit contenir
       r=await appeler({code,depuis:0,creer:true})}
   }catch(e){return dire('Connexion impossible. Vérifie Internet.')}
   if(!r.items)return dire(r.erreur==='code'?'Code incorrect.':r.erreur==='bloque'?'Trop d’essais. Réessaie dans une heure.':'Serveur indisponible.');
-  Y={code,n:0,e:{},att:{}};
-  if(!r.items.length){reperer();for(const x of RECETTES)if(!S.rec[x.id]){Y.e['rec:'+x.id]=['null',Date.now()];Y.att['rec:'+x.id]=1}for(const k in Y.e)Y.e[k][1]=Date.now()}
+  Y={code,n:0,e:{},att:{},v:2};
+  if(!r.items.length){reperer();for(const x of RECETTES)if(!S.rec[x.id]){Y.e['rec:'+x.id]=['null',Date.now()];Y.att['rec:'+x.id]=1}for(const s of stockType())if(!S.stock.l.some(x=>x.id===s.id)){Y.e['stock:'+s.id]=['null',1];Y.att['stock:'+s.id]=1}for(const k in Y.e)Y.e[k][1]=Date.now()}
   else{ // L'appareil qui rejoint n'apporte que ce qui manque en ligne
     const moi=aplatir(),la=new Map(r.items.map(x=>[x.k,x.v])),plus={};
     for(const k in moi){const[g,id]=k.split(':'),vide=!la.has(k)||g==='avis'&&la.get(k)==='null'&&la.get('rec:'+id)!=='null';
       if(vide&&moi[k]!=='null'&&(g==='hist'||g==='rec'||g==='avis'&&!k.endsWith(':neuf')&&la.get('rec:'+id)!=='null'))plus[k]=moi[k]}
     const{tri:t,vus}=S;Object.assign(S,{rec:{},sel:{},nb:{},aj:{},ses:null,hist:[],tri:t,vus});
+    if(r.items.some(x=>x.k.startsWith('stock:')))S.stock={date:'',l:[]};
     recevoir(r.items);Y.n=r.n;
     for(const k in plus){Y.e[k]=[plus[k],Date.now()];Y.att[k]=1;poser(k,JSON.parse(plus[k]))}
     U.fiche=null}
