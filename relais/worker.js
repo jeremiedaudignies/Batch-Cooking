@@ -24,6 +24,7 @@ export default{async fetch(req,env){
       return rep({erreur:'code'},403)}
     // La valeur la plus récente l'emporte, clé par clé
     if(d.items?.length)await db.prepare("INSERT INTO items(k,v,t,n) SELECT json_extract(value,'$.k'),json_extract(value,'$.v'),json_extract(value,'$.t'),(SELECT COALESCE(MAX(n),0)+1 FROM items) FROM json_each(?1) WHERE true ON CONFLICT(k) DO UPDATE SET v=excluded.v,t=excluded.t,n=excluded.n WHERE excluded.t>items.t").bind(JSON.stringify(d.items)).run();
-    const r=await db.prepare('SELECT k,v,t,n FROM items WHERE n>? ORDER BY n').bind(+d.depuis||0).all();
+    // Les appareils restés en 1.17 ne connaissent pas le Stock : il ne leur est pas envoyé
+    const r=await db.prepare("SELECT k,v,t,n FROM items WHERE n>?1 AND (?2>=2 OR k NOT LIKE 'st%') ORDER BY n").bind(+d.depuis||0,+d.v||1).all();
     return rep({n:r.results.at(-1)?.n??(+d.depuis||0),items:r.results})
   }catch(x){return rep({erreur:'serveur',detail:String(x?.message||x)},500)}}};
